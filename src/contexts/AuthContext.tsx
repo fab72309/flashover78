@@ -211,6 +211,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
 
         const signedInUser = await signIn(email, password, rememberSession);
+        const { data: sessionData } = await supabase.auth.getSession();
+        setSession(sessionData.session);
         try { setUser(await resolveAppUser(signedInUser)); }
         catch { setUser(resolveOfflineAppUser(signedInUser)); }
       },
