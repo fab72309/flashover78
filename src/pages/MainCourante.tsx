@@ -454,6 +454,7 @@ export default function MainCourante() {
   const [submission, setSubmission] = useState<MainCouranteSubmissionResult | null>(null);
   const [emailDestinations, setEmailDestinations] = useState(createDefaultFormEmailDestinations);
   const [profiles, setProfiles] = useState<Profile[]>([]);
+  const [trainerLevelFilter, setTrainerLevelFilter] = useState<TrainerLevel | 'all'>('all');
   const [profilesLoading, setProfilesLoading] = useState(true);
   const [profilesError, setProfilesError] = useState<string | null>(null);
 
@@ -589,9 +590,12 @@ export default function MainCourante() {
 
     return profiles.filter((profile) => {
       const matchesRole = !role || profile.trainerLevels.includes(role);
+      const matchesLevelFilter = trainerLevelFilter === 'all'
+        || profile.trainerLevels.includes(trainerLevelFilter)
+        || normalizeFormateurName(profile.displayName) === currentName;
       const profileName = normalizeFormateurName(profile.displayName);
       const isCurrentSelection = currentName !== '' && profileName === currentName;
-      return matchesRole && (isCurrentSelection || !selectedNames.has(profileName));
+      return matchesRole && matchesLevelFilter && (isCurrentSelection || !selectedNames.has(profileName));
     });
   };
 
@@ -787,6 +791,20 @@ export default function MainCourante() {
               {profilesError} Vous pouvez toutefois saisir les noms manuellement.
             </p>
           ) : null}
+          <label className="block max-w-sm">
+            <FieldLabel>Filtrer les profils proposés</FieldLabel>
+            <select
+              className={inputClasses}
+              value={trainerLevelFilter}
+              onChange={(event) => setTrainerLevelFilter(event.target.value as TrainerLevel | 'all')}
+              aria-label="Filtrer les profils proposés par niveau de formateur"
+            >
+              <option value="all">Tous les niveaux</option>
+              {TRAINER_LEVELS.map((level) => (
+                <option key={level} value={level}>{TRAINER_LEVEL_LABELS[level]}</option>
+              ))}
+            </select>
+          </label>
           {!profilesLoading && !profilesError && profiles.length === 0 ? (
             <p className="rounded-lg bg-surface-container px-4 py-3 text-body-md text-on-surface-variant">
               Aucun utilisateur enregistré n’est disponible. Saisissez les noms manuellement.
@@ -826,7 +844,7 @@ export default function MainCourante() {
             ))}
           </div>
           <p className="text-label-sm text-on-surface-variant">
-            Huit emplacements sont proposés au départ (2 RSFR, 2 FOR INC et 4 FOR BAT). Utilisez « Ajouter un formateur » si la séance en comporte davantage.
+            Huit emplacements sont proposés au départ (2 RSFR, 2 FOR INC et 4 FOR BAT). Utilisez « Ajouter un formateur » si la séance en comporte davantage, notamment pour les techniques d’engagement.
           </p>
         </section>
 

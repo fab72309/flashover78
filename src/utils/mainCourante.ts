@@ -64,6 +64,7 @@ export const MAIN_COURANTE_INITIAL_FORMATEUR_ROLES: readonly TrainerLevel[] = [
   ...Array.from({ length: TRAINER_INITIAL_SLOT_COUNTS.RSFR }, () => 'RSFR' as const),
   ...Array.from({ length: TRAINER_INITIAL_SLOT_COUNTS['FOR INC'] }, () => 'FOR INC' as const),
   ...Array.from({ length: TRAINER_INITIAL_SLOT_COUNTS['FOR BAT'] }, () => 'FOR BAT' as const),
+  ...Array.from({ length: TRAINER_INITIAL_SLOT_COUNTS.MTE }, () => 'MTE' as const),
 ];
 
 export function getMainCouranteRoute() {

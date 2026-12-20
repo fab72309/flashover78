@@ -28,7 +28,7 @@ import {
   validateMedicalFollowUpForm,
 } from '../utils/medicalFollowUp';
 import { renderMedicalFollowUpPdf } from '../utils/medicalFollowUpPdf';
-import { APP_ROUTES } from '../utils/constants';
+import { APP_ROUTES, TRAINER_LEVEL_LABELS } from '../utils/constants';
 import {
   createDefaultFormEmailDestinations,
   formatEmailRecipients,
@@ -480,7 +480,7 @@ export default function MedicalFollowUp() {
                     required={index === 0}
                     className="h-4 w-4 accent-[var(--primary)]"
                   />
-                  {option}
+                  {TRAINER_LEVEL_LABELS[option]}
                 </label>
               ))}
             </div>

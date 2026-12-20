@@ -21,7 +21,7 @@ export type CarpoolMatchStatus = 'pending' | 'accepted' | 'rejected' | 'cancelle
 export type TrainingRegistrationStatus = 'registered' | 'waitlisted' | 'cancelled';
 export type TrainingAttendanceStatus = 'pending' | 'present' | 'absent';
 export type AppRole = 'member' | 'contributor' | 'admin';
-export type TrainerLevel = 'RSFR' | 'FOR INC' | 'FOR BAT';
+export type TrainerLevel = 'RSFR' | 'FOR INC' | 'FOR BAT' | 'MTE';
 
 export interface AppUser {
   id: string;
