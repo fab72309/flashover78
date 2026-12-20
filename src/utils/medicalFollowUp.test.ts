@@ -66,7 +66,7 @@ describe('suivi médical formateur', () => {
       'Friche batimentaire',
       'Autre :',
     ]);
-    expect(MEDICAL_FOLLOWUP_OPTIONS.roleFormateur).toEqual(['RSFR', 'FOR INC', 'FOR BAT']);
+    expect(MEDICAL_FOLLOWUP_OPTIONS.roleFormateur).toEqual(['RSFR', 'FOR INC', 'FOR BAT', 'MTE']);
     expect(MEDICAL_FOLLOWUP_OPTIONS.conditionsMeteo).toEqual(['Pluie', 'Soleil', 'Couvert', 'Neige']);
     expect(MEDICAL_FOLLOWUP_OPTIONS.typeBrulage).toContain('Feux réels');
     expect(MEDICAL_FOLLOWUP_OPTIONS.observationsPostBrulage).toContain('Traitement en cours');

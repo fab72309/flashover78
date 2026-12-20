@@ -53,7 +53,7 @@ export const MEDICAL_FOLLOWUP_OPTIONS = {
   hydratation: ['0 l', '0,5 l', '1 l', '1,5 l', '2 l', '2,5 l'] as const,
   lieuFormation: ['MLB TdL / FO', 'MLB TdL', 'MLB FO', 'MLB MaF', 'Friche batimentaire', 'Autre :'] as const,
   formation: ['FI', 'FAE', 'FMPA GPT/CIS', 'Feux réels', 'FMPA Formateurs', 'Autre :'] as const,
-  roleFormateur: ['RSFR', 'FOR INC', 'FOR BAT'] as const,
+  roleFormateur: ['RSFR', 'FOR INC', 'FOR BAT', 'MTE'] as const,
   typeBrulage: [
     'Observation/attaque de l’extérieur',
     'Observation de l’intérieur',

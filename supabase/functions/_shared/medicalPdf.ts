@@ -180,7 +180,13 @@ export async function renderMedicalFollowUpPdf(
     cursor -= blockHeight
   }
 
-  drawField('Fonction', pdfSafeText(source.trainer_level))
+  const trainerLevelLabels: Record<string, string> = {
+    RSFR: 'RSFR',
+    'FOR INC': 'FOR INC',
+    'FOR BAT': 'FOR BAT',
+    MTE: "Moniteur technique d'engagement",
+  }
+  drawField('Fonction', pdfSafeText(trainerLevelLabels[source.trainer_level ?? ''] ?? source.trainer_level ?? ''))
   drawField(
     'Formateur',
     `${pdfSafeText(source.nom_formateur)} ${pdfSafeText(source.prenom_formateur)}`,

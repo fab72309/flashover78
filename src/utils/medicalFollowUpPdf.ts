@@ -5,6 +5,7 @@ import {
   MEDICAL_FOLLOWUP_RENDER_TEMPLATE_URL,
   isMedicalFollowUpLocationWithDetails,
 } from './medicalFollowUp';
+import { TRAINER_LEVEL_LABELS } from './constants';
 
 const PDF_MIME_TYPE = 'application/pdf';
 const VALUE_COLOR = rgb(46 / 255, 116 / 255, 181 / 255);
@@ -263,7 +264,7 @@ export async function renderMedicalFollowUpPdf(
     fontSize: 10,
     minimumFontSize: 7.5,
   });
-  page.drawText(`Fonction : ${pdfSafeText(data.trainerLevel)}`, {
+  page.drawText(`Fonction : ${pdfSafeText(TRAINER_LEVEL_LABELS[data.trainerLevel])}`, {
     x: 263,
     y: page.getHeight() - 116.5,
     size: 8.5,

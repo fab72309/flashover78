@@ -18,7 +18,7 @@ const configuredTrainerLevels = String(import.meta.env.VITE_DEV_USER_TRAINER_LEV
   .split(',')
   .map((level) => level.trim().toUpperCase())
   .filter((level): level is AppUser['trainerLevels'][number] =>
-    level === 'RSFR' || level === 'FOR INC' || level === 'FOR BAT'
+    level === 'RSFR' || level === 'FOR INC' || level === 'FOR BAT' || level === 'MTE'
   );
 
 export const devUser: AppUser = {

@@ -29,7 +29,7 @@ function auditPendingResponse(request?: Request) {
 }
 
 const allowedRoles = new Set(['member', 'contributor', 'admin'])
-const allowedTrainerLevels = ['RSFR', 'FOR INC', 'FOR BAT'] as const
+const allowedTrainerLevels = ['RSFR', 'FOR INC', 'FOR BAT', 'MTE'] as const
 const allowedEmailDestinationKeys = ['main_courante', 'suivi_medical', 'demande_reparation'] as const
 const requiredEmailDestinationKeys = new Set(['main_courante', 'demande_reparation'])
 const emailPattern = /^[^\s@]+@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/

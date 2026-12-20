@@ -65,21 +65,24 @@ export const CARPOOL_POST_STATUSES = [
 ] as const;
 export const CARPOOL_MATCH_STATUSES = ['pending', 'accepted', 'rejected', 'cancelled'] as const;
 
-export const TRAINER_LEVELS = ['RSFR', 'FOR INC', 'FOR BAT'] as const;
+export const TRAINER_LEVELS = ['RSFR', 'FOR INC', 'FOR BAT', 'MTE'] as const;
 export const TRAINER_LEVEL_LABELS: Record<(typeof TRAINER_LEVELS)[number], string> = {
   RSFR: 'RSFR',
   'FOR INC': 'FOR INC',
   'FOR BAT': 'FOR BAT',
+  MTE: 'Moniteur technique d’engagement',
 };
 export const TRAINER_LEVEL_DESCRIPTIONS: Record<(typeof TRAINER_LEVELS)[number], string> = {
   RSFR: 'Responsable, Sécurité Feu Réel',
   'FOR INC': 'Formateur incendie',
   'FOR BAT': 'Formateur Binôme d’Attaque',
+  MTE: 'Techniques d’engagement opérationnelles',
 };
 export const TRAINER_INITIAL_SLOT_COUNTS: Record<(typeof TRAINER_LEVELS)[number], number> = {
   RSFR: 2,
   'FOR INC': 2,
   'FOR BAT': 4,
+  MTE: 0,
 };
 
 export const DEFAULT_FORMATEUR_OPTIONS = [

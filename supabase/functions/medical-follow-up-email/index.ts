@@ -219,13 +219,16 @@ Deno.serve(async (request) => {
   const configuredRecipients = await getConfiguredMedicalRecipients(adminClient)
   const recipients = Array.from(new Set([recipientEmail, ...configuredRecipients]))
   const displayName = `${submission.nom_formateur} ${submission.prenom_formateur}`.trim()
+  const trainerLevelLabel = submission.trainer_level === 'MTE'
+    ? "Moniteur technique d'engagement"
+    : submission.trainer_level
   const subject = sanitizeEmailSubject(`${isEvolution ? 'Evolution Suivi médical' : 'Suivi médical formateur'} - ${displayName} - ${submission.date_formation}`)
   const text = [
     'Bonjour,',
     '',
     `Veuillez trouver en pièce jointe ${isEvolution ? 'la fiche d’évolution du suivi médical' : 'la fiche de suivi médical formateur'}.`,
     `Formateur : ${displayName}`,
-    `Fonction : ${submission.trainer_level}`,
+    `Fonction : ${trainerLevelLabel}`,
     `Date : ${submission.date_formation}`,
     '',
     'Message envoyé automatiquement par Flashover 78.',
@@ -234,7 +237,7 @@ Deno.serve(async (request) => {
     <p>Bonjour,</p>
     <p>Veuillez trouver en pièce jointe ${isEvolution ? 'la fiche d’évolution du suivi médical' : 'la fiche de suivi médical formateur'}.</p>
     <p><strong>Formateur :</strong> ${escapeHtml(displayName)}<br />
-    <strong>Fonction :</strong> ${escapeHtml(submission.trainer_level)}<br />
+    <strong>Fonction :</strong> ${escapeHtml(trainerLevelLabel)}<br />
     <strong>Date :</strong> ${escapeHtml(submission.date_formation)}</p>
     <p>Message envoyé automatiquement par Flashover 78.</p>
   `

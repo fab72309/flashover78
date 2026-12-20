@@ -28,6 +28,7 @@ function createEmptyFormateurSelections(): FormateurSelections {
     RSFR: Array.from({ length: TRAINER_INITIAL_SLOT_COUNTS.RSFR }, () => ''),
     'FOR INC': Array.from({ length: TRAINER_INITIAL_SLOT_COUNTS['FOR INC'] }, () => ''),
     'FOR BAT': Array.from({ length: TRAINER_INITIAL_SLOT_COUNTS['FOR BAT'] }, () => ''),
+    MTE: Array.from({ length: TRAINER_INITIAL_SLOT_COUNTS.MTE }, () => ''),
   };
 }
 
@@ -62,6 +63,7 @@ export default function AddEventForm({ onSuccess, event }: AddEventFormProps) {
     () => createInitialFormateurSelections(event)
   );
   const [profiles, setProfiles] = useState<Profile[]>([]);
+  const [trainerLevelFilter, setTrainerLevelFilter] = useState<TrainerLevel | 'all'>('all');
   const [profilesLoading, setProfilesLoading] = useState(true);
   const [profilesError, setProfilesError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -270,6 +272,19 @@ export default function AddEventForm({ onSuccess, event }: AddEventFormProps) {
         <p className="text-body-sm text-on-surface-variant">
           Ajoutez les formateurs par fonction avec « + ». Une personne ayant plusieurs fonctions apparaît dans chaque liste correspondante, mais ne peut être affectée qu’une seule fois à la même session.
         </p>
+        <label className="block max-w-sm">
+          <span className="mb-1.5 block text-label-sm text-on-surface-variant">Filtrer les niveaux affichés</span>
+          <select
+            value={trainerLevelFilter}
+            onChange={(event) => setTrainerLevelFilter(event.target.value as TrainerLevel | 'all')}
+            className={selectClasses}
+          >
+            <option value="all">Tous les niveaux</option>
+            {TRAINER_LEVELS.map((level) => (
+              <option key={level} value={level}>{TRAINER_LEVEL_LABELS[level]}</option>
+            ))}
+          </select>
+        </label>
 
         {profilesLoading ? (
           <p className="rounded-lg bg-surface-container-low p-3 text-body-md text-on-surface-variant">
@@ -286,7 +301,7 @@ export default function AddEventForm({ onSuccess, event }: AddEventFormProps) {
         ) : null}
 
         <div className="space-y-4">
-          {TRAINER_LEVELS.map((level) => (
+          {TRAINER_LEVELS.filter((level) => trainerLevelFilter === 'all' || level === trainerLevelFilter).map((level) => (
             <div key={level} className="rounded-squircle-sm bg-surface-container-low p-4">
               <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-body-lg font-semibold text-on-surface">
