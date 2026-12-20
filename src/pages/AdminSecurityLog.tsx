@@ -52,7 +52,7 @@ export default function AdminSecurityLog() {
   useEffect(() => { void load(); }, [load]);
 
   return (
-    <div className="space-y-6">
+    <div className="f78-admin-page f78-admin-security-log space-y-6 fade-in">
       <AdminPageHeader title="Journal de sécurité" subtitle="Événements d’authentification des administrateurs actuels, sur les 90 derniers jours." />
       <section className="surface-card space-y-4 p-5">
         <p className="text-sm text-on-surface-variant">Les IP proviennent du service d’authentification. Une IP absente est signalée comme indisponible. Ce journal ne constitue pas un historique des modifications de données.</p>
@@ -60,7 +60,7 @@ export default function AdminSecurityLog() {
         <button type="button" className="min-h-11 rounded-xl bg-surface-container px-4 py-3 font-semibold text-on-surface disabled:opacity-50" disabled={loading} onClick={() => void load()}>Actualiser</button>
         {error && <p role="alert" className="text-red-700 dark:text-red-300">{error}</p>}
         {!loading && !error && events.length === 0 && <p>Aucun événement disponible. Le stockage des journaux d’authentification en base doit être activé dans Supabase pour alimenter cette page.</p>}
-        <div className="overflow-x-auto">
+        <div className="f78-admin-audit-table overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead><tr><th className="p-3">Date</th><th className="p-3">Administrateur</th><th className="p-3">Événement</th><th className="p-3">Adresse IP</th></tr></thead>
             <tbody>{events.map((event) => (

@@ -1,0 +1,24 @@
+@font-face{font-family:Suisse;src:url('https://assets.21st.dev/42nd/studio/8f510b838ea2dbd76f0afe3f8bee82cc1138f146eea211c1ed687fb2de48b9fd/assets/400-s.p.0sbn468ex08t1.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Suisse;src:url('https://assets.21st.dev/42nd/studio/8f510b838ea2dbd76f0afe3f8bee82cc1138f146eea211c1ed687fb2de48b9fd/assets/450-s.p.2jy4yjhmp31zd.woff2') format('woff2');font-weight:450;font-display:swap}
+@font-face{font-family:Suisse;src:url('https://assets.21st.dev/42nd/studio/8f510b838ea2dbd76f0afe3f8bee82cc1138f146eea211c1ed687fb2de48b9fd/assets/500-s.p.249nb8ln_m5fq.woff2') format('woff2');font-weight:500;font-display:swap}
+@scope (.faq-how-it-works-root){:where(:scope, :scope *:not(svg, svg *), :scope *::before, :scope *::after) { all: revert; } :where(svg) { display: inline; vertical-align: baseline; } :scope { isolation: isolate; display: flow-root; font: initial; line-height: normal; }
+*{box-sizing:border-box}
+:scope{font-family:Suisse,Arial,sans-serif;color:#262626;background:#f9f9f9;font-synthesis:none}
+:scope{margin:0}main{max-width:1112px;margin:0 auto}
+.faq-section{position:relative;display:flex;border-top:1px solid #ededed;background:linear-gradient(#ededed,#ededed) 0 111px/100% 1px no-repeat}
+.faq-section:before,.faq-section:after{content:'';position:absolute;top:0;bottom:0;width:1px;background:#ededed;pointer-events:none}
+.faq-section:before{left:0}.faq-section:after{right:0}
+.title-column{flex:1;position:relative}
+ h1{margin:0;padding:39px 64px 40px;font-size:24px;line-height:32px;font-weight:500;letter-spacing:-.24px}
+.title-column:before{content:'';position:absolute;top:0;bottom:0;left:calc(100% - .25px);width:1px;background:#ededed}
+.junction{position:absolute;right:-11px;top:101px;pointer-events:none}
+.questions{flex:1;position:relative;padding-top:110px;margin-left:-.5px}
+.question{position:relative;border-bottom:1px solid #ededed}
+button{font:450 16px/24px Suisse,Arial,sans-serif;color:inherit;border:0;background:transparent;text-align:left;display:flex;align-items:center;gap:16px;width:100%;padding:20px 64px;cursor:pointer}
+button span{flex:1;min-width:0}button:focus-visible{outline:2px solid #aaa;outline-offset:-4px}
+.chevron{flex-shrink:0;transition:transform .5s cubic-bezier(.4,0,.2,1)}.chevron.open{transform:scaleY(-1)}
+.answer{overflow:hidden;color:rgba(38,38,38,.639216);font-size:16px;line-height:24px;transition:height .5s cubic-bezier(.4,0,.2,1)}
+.answer-divider{height:1px;background:#ededed;margin:0 64px}.answer-copy{padding:20px 64px}
+.fade{position:absolute;height:20px;bottom:0;left:1px;right:1px;background:linear-gradient(to top,#f9f9f9,transparent);pointer-events:none}
+@media(max-width:1023px){main{width:100%}.faq-section{display:block;background:none}h1{padding:24px 20px;font-size:24px;line-height:32px}.title-column{border-bottom:1px solid #ededed}.title-column:before,.junction{display:none}.questions{padding-top:0;margin-left:0}button{padding:20px}.answer-divider{margin:0 20px}.answer-copy{padding:20px}}
+:scope{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}@media (prefers-reduced-motion: reduce) { :scope *, :scope *::before, :scope *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; } }}

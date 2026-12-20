@@ -202,8 +202,8 @@ export default function AddEventForm({ onSuccess, event }: AddEventFormProps) {
     }
   };
 
-  const inputClasses = "mt-1 block w-full rounded-squircle-sm bg-surface-container-highest px-4 py-3 text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/30 focus:outline-none transition-all";
-  const selectClasses = "block w-full rounded-squircle-sm bg-surface-container-highest px-4 py-3 text-body-md text-on-surface focus:ring-2 focus:ring-primary/30 focus:outline-none transition-all";
+  const inputClasses = "mt-1 block w-full rounded-squircle-sm bg-surface-container-highest px-4 py-3 text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors";
+  const selectClasses = "block w-full rounded-squircle-sm bg-surface-container-highest px-4 py-3 text-body-md text-on-surface focus:ring-2 focus:ring-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 surface-card p-5">
@@ -295,7 +295,7 @@ export default function AddEventForm({ onSuccess, event }: AddEventFormProps) {
                 <button
                   type="button"
                   onClick={() => addFormateurSlot(level)}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-xl font-medium leading-none text-primary transition-colors hover:bg-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-xl font-medium leading-none text-primary transition-colors hover:bg-primary/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus:ring-2 focus:ring-primary/30 focus:ring-offset-2"
                   aria-label={`Ajouter un formateur ${TRAINER_LEVEL_LABELS[level]}`}
                   title={`Ajouter un formateur ${TRAINER_LEVEL_LABELS[level]}`}
                 >

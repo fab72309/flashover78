@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FileText, Wrench, HeartPulse, Flame } from 'lucide-react';
+import { ArrowRight, FileText, Wrench, HeartPulse, Flame } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { APP_ROUTES } from '../utils/constants';
 import PageIntro from '../components/PageIntro';
@@ -23,58 +23,30 @@ function Brulage() {
     setIsMedicalPopupOpen(true);
   };
 
+  const tools = [
+    { title: 'Main courante', description: 'Consigner les conditions, les formateurs et le déroulement de la session.', icon: FileText, open: () => navigate(APP_ROUTES.MAIN_COURANTE) },
+    { title: 'Demande de réparation', description: 'Signaler un besoin concernant le matériel ou l’habillement.', icon: Wrench, open: () => navigate(APP_ROUTES.EQUIPMENT_REPAIR_REQUEST) },
+    { title: 'Suivi médical', description: 'Accéder au suivi associé à votre fonction de formateur.', icon: HeartPulse, open: openMedicalFollowUp },
+    { title: 'Brûlage TDL / FO', description: 'Rôles, contrôles et documents de référence des séquences TDL / FO.', icon: Flame, open: () => navigate(APP_ROUTES.BRULAGE_MLB) },
+    { title: 'Brûlage MaF', description: 'Rôles, contrôles et documents de référence des séquences MaF.', icon: Flame, open: () => navigate(APP_ROUTES.BRULAGE_MAF) },
+  ];
+
   return (
     <>
-      <div className="space-y-4 fade-in">
+      <div className="f78-brulage space-y-5 fade-in">
         <PageIntro
           title="Brûlage"
         />
-
-        <button
-          type="button"
-          onClick={() => navigate(APP_ROUTES.MAIN_COURANTE)}
-          className="w-full btn-primary-gradient py-6 rounded-squircle flex items-center justify-center relative active:scale-[0.98] font-bold text-xl gap-3"
-        >
-          <FileText size={22} />
-          MAIN COURANTE
-        </button>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button
-            type="button"
-            onClick={() => navigate(APP_ROUTES.EQUIPMENT_REPAIR_REQUEST)}
-            className="w-full bg-surface-container-lowest text-on-surface py-6 rounded-squircle flex items-center justify-center text-center relative shadow-ambient-sm transition-all hover:shadow-ambient active:scale-[0.98] font-bold text-lg gap-2"
-          >
-            <Wrench size={20} className="text-primary" />
-            DEMANDE DE RÉPARATION
-          </button>
-          <button
-            type="button"
-            onClick={openMedicalFollowUp}
-            className="w-full bg-surface-container-lowest text-on-surface py-6 rounded-squircle flex items-center justify-center text-center relative shadow-ambient-sm transition-all hover:shadow-ambient active:scale-[0.98] font-bold text-lg gap-2"
-          >
-            <HeartPulse size={20} className="text-primary" />
-            SUIVI MÉDICAL
-          </button>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button
-            onClick={() => navigate(APP_ROUTES.BRULAGE_MLB)}
-            className="w-full bg-surface-container-lowest text-on-surface py-6 rounded-squircle flex items-center justify-center text-center relative shadow-ambient-sm transition-all hover:shadow-ambient active:scale-[0.98] font-bold text-lg gap-2"
-          >
-            <Flame size={20} className="text-primary" />
-            BRULAGE TDL / FO
-          </button>
-          <button
-            onClick={() => navigate(APP_ROUTES.BRULAGE_MAF)}
-            className="w-full bg-surface-container-lowest text-on-surface py-6 rounded-squircle flex items-center justify-center text-center relative shadow-ambient-sm transition-all hover:shadow-ambient active:scale-[0.98] font-bold text-lg gap-2"
-          >
-            <Flame size={20} className="text-primary" />
-            BRULAGE MAF
-          </button>
-        </div>
-
+        <section className="f78-brulage-tools" aria-label="Outils et documents de brûlage">
+          {tools.map(({ title, description, icon: Icon, open }, index) => (
+            <button type="button" key={title} onClick={open} className={`f78-brulage-tool${index === 0 ? ' f78-brulage-tool-featured' : ''}`}>
+              <span className="f78-brulage-tool-top"><Icon size={24} strokeWidth={1.5} /><span>0{index + 1}</span></span>
+              <span className="f78-brulage-tool-title">{title}</span>
+              <span className="f78-brulage-tool-description">{description}</span>
+              <span className="f78-brulage-tool-link">{index > 2 ? 'Consulter les documents' : 'Ouvrir le formulaire'}<ArrowRight size={17} /></span>
+            </button>
+          ))}
+        </section>
       </div>
 
       {isMedicalPopupOpen ? (

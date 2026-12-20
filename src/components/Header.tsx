@@ -14,10 +14,10 @@ function Header({ onMenuClick }: HeaderProps) {
   const titles: { [key: string]: string } = {
     '/app': 'Accueil',
     '/app/calendar': 'Calendrier',
-    '/app/brulage': 'Brulage',
+    '/app/brulage': 'Brûlage',
     '/app/resources': 'Ressources',
     '/app/dashboard': 'Tableau de bord',
-    '/app/carpool': 'Co-voiturage',
+    '/app/carpool': 'Covoiturage',
     '/app/settings': 'Paramètres',
     '/app/account': 'Mon Compte',
   };
@@ -38,7 +38,7 @@ function Header({ onMenuClick }: HeaderProps) {
   )?.[1] || 'Flashover78';
 
   return (
-    <header className={`sticky top-0 z-40 flex items-center justify-between px-4 py-3 transition-all duration-300 sm:px-6 lg:px-8 lg:py-5 ${
+    <header className={`f78-app-header sticky top-0 z-40 flex items-center justify-between px-4 py-3 transition-[background-color,box-shadow] duration-300 sm:px-6 lg:px-8 lg:py-5 ${
       isHome ? 'lg:hidden' : ''
     } ${
       isScrolled

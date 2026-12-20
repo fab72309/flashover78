@@ -14,7 +14,7 @@ import {
 import { APP_ROUTES } from '../utils/constants';
 
 const moreDestinations = [
-  { to: APP_ROUTES.CARPOOL, label: 'Co-voiturage', icon: <CarFront size={21} /> },
+  { to: APP_ROUTES.CARPOOL, label: 'Covoiturage', icon: <CarFront size={21} /> },
   { to: APP_ROUTES.RESOURCES, label: 'Documents', icon: <BookOpen size={21} /> },
   { to: APP_ROUTES.DASHBOARD, label: 'Tableau de bord', icon: <BarChart3 size={21} /> },
   { to: APP_ROUTES.SETTINGS, label: 'Paramètres', icon: <Settings size={21} /> },
@@ -79,7 +79,7 @@ function Navigation() {
         </div>
       )}
 
-      <nav className="fixed bottom-0 left-0 right-0 z-50 lg:hidden" aria-label="Navigation principale">
+      <nav className="f78-app-bottomnav fixed bottom-0 left-0 right-0 z-50 lg:hidden" aria-label="Navigation principale">
         <div className="glass mx-3 mb-3 rounded-lg border border-outline-variant/70 px-2 shadow-glass">
           <div className="safe-area-bottom mx-auto">
             <div className="grid grid-cols-4 gap-1 py-2">

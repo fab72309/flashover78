@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flashover78-v4';
+const CACHE_NAME = 'flashover78-v5';
 const APP_SHELL = [
   '/',
   '/index.html',

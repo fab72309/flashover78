@@ -129,7 +129,7 @@ export default function EmailRecipientsField({
             }}
             onKeyDown={handleKeyDown}
             onBlur={addDraftRecipients}
-            className="min-w-0 flex-1 bg-transparent px-1 py-2 text-body-md text-on-surface outline-none placeholder:text-on-surface-variant"
+            className="min-w-0 flex-1 bg-transparent px-1 py-2 text-body-md text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary placeholder:text-on-surface-variant"
             placeholder="Ajouter une adresse"
             inputMode="email"
             aria-label={`Ajouter une adresse pour ${label.toLowerCase()}`}

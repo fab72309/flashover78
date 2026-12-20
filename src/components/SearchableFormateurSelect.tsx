@@ -151,7 +151,7 @@ export default function SearchableFormateurSelect({
           aria-label={fieldLabel}
           aria-expanded={open}
           aria-autocomplete="list"
-          className="block w-full rounded-squircle-sm bg-surface-container-highest py-3 pl-10 pr-10 text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/30"
+          className="block w-full rounded-squircle-sm bg-surface-container-highest py-3 pl-10 pr-10 text-body-md text-on-surface placeholder:text-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus:ring-2 focus:ring-primary/30"
         />
         {value && !open ? (
           <button
@@ -188,7 +188,7 @@ export default function SearchableFormateurSelect({
                 aria-selected={selectedProfile?.id === profile.id}
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => selectProfile(profile)}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-body-md text-on-surface hover:bg-surface-container focus:bg-surface-container focus:outline-none"
+                className="flex w-full items-center gap-2 rounded-lg px-3 py-2.5 text-left text-body-md text-on-surface hover:bg-surface-container focus:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-semibold">{profile.displayName}</span>
@@ -208,7 +208,7 @@ export default function SearchableFormateurSelect({
                 role="option"
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={commitCustomValue}
-                className="flex w-full items-center gap-2 rounded-lg border-t border-outline-variant/50 px-3 py-2.5 text-left text-body-md text-primary hover:bg-primary/5 focus:bg-primary/5 focus:outline-none"
+                className="flex w-full items-center gap-2 rounded-lg border-t border-outline-variant/50 px-3 py-2.5 text-left text-body-md text-primary hover:bg-primary/5 focus:bg-primary/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <span className="min-w-0 flex-1 truncate">
                   Utiliser « {query.trim()} »

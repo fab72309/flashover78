@@ -988,10 +988,6 @@ export async function signUp(email: string, password: string, firstName: string,
     throw normalizeAuthError(error.message);
   }
 
-  if (data.user && data.session) {
-    await ensureProfileForUser(data.user);
-  }
-
   return {
     user: data.user ?? null,
     session: data.session ?? null,
@@ -1007,10 +1003,6 @@ export async function signIn(email: string, password: string, rememberSession = 
 
   if (error) {
     throw normalizeAuthError(error.message);
-  }
-
-  if (data.user) {
-    await ensureProfileForUser(data.user);
   }
 
   return data.user;
@@ -2749,7 +2741,21 @@ async function writeOfflineDocumentMetadata(resources: Resource[], userId: strin
   );
 }
 
+// A cached document is not evidence that the current session still has MFA.
+// Preserve the encrypted cache, but do not expose it without an online check.
+async function canAccessDocumentCache() {
+  if (isDevAuthBypassEnabled) return true;
+  if (typeof navigator !== 'undefined' && !navigator.onLine) return false;
+  try {
+    const { data, error } = await supabase.rpc('has_verified_totp');
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
 async function readCurrentOfflineResources() {
+  if (!(await canAccessDocumentCache())) return [];
   const { data, error } = await supabase.auth.getSession();
   const session = data.session;
   if (error || !session || (session.expires_at && session.expires_at * 1000 <= Date.now())
@@ -3309,6 +3315,9 @@ export async function getDocumentVersionDownloadUrl(
 }
 
 export async function cacheDocumentForOffline(resource: Resource) {
+  if (!(await canAccessDocumentCache())) {
+    throw new Error('Une validation TOTP en ligne est nécessaire pour utiliser les documents enregistrés.');
+  }
   if (typeof window === 'undefined' || !('caches' in window)) {
     throw new Error('Le stockage hors ligne n’est pas disponible sur cet appareil.');
   }
@@ -3450,6 +3459,7 @@ export async function removeDocumentFromOffline(resource: Resource) {
 }
 
 export async function getCachedDocumentUrl(resource: Resource) {
+  if (!(await canAccessDocumentCache())) return null;
   if (typeof window === 'undefined' || !('caches' in window)) {
     return null;
   }

@@ -39,7 +39,7 @@ export function EmailUpdateForm() {
   };
 
   const inputClasses =
-    'w-full rounded-squircle-sm bg-surface-container-highest px-4 py-3 text-body-lg text-on-surface focus:ring-2 focus:ring-primary/30 focus:outline-none transition-all';
+    'w-full rounded-squircle-sm bg-surface-container-highest px-4 py-3 text-body-lg text-on-surface focus:ring-2 focus:ring-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors';
 
   return (
     <form onSubmit={handleUpdateEmail} className="space-y-4 max-w-md">
@@ -105,7 +105,7 @@ export function PasswordUpdateForm() {
   };
 
   const inputClasses =
-    'w-full rounded-squircle-sm bg-surface-container-highest px-4 py-3 text-body-lg text-on-surface focus:ring-2 focus:ring-primary/30 focus:outline-none transition-all';
+    'w-full rounded-squircle-sm bg-surface-container-highest px-4 py-3 text-body-lg text-on-surface focus:ring-2 focus:ring-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors';
 
   return (
     <form onSubmit={handleUpdatePassword} className="space-y-4 max-w-md">

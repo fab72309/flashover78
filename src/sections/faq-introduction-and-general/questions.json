@@ -1,0 +1,47 @@
+[
+  {
+    "id": "what-is-firecrawl",
+    "question": "What is Firecrawl?",
+    "answer": "Firecrawl is the web data API to search, scrape, and interact with the web at scale. One API to turn websites into clean, LLM-ready data. Ideal for AI companies looking to empower their LLM applications with web context"
+  },
+  {
+    "id": "what-can-i-build-with-firecrawl",
+    "question": "What can I build with Firecrawl?",
+    "answer": "Teams use Firecrawl for deep research agents, RAG pipelines, lead enrichment, competitive intelligence, content generation, price monitoring, and more. Anywhere your application needs live web data — Firecrawl provides the infrastructure to get it reliably."
+  },
+  {
+    "id": "why-do-ai-systems-need-firecrawl",
+    "question": "Why do AI systems need Firecrawl?",
+    "answer": "AI is only as good as the context it gets, and the web is the largest source of live context — but it was built for humans, not machines. Firecrawl closes that gap by turning messy, dynamic, human-oriented websites into structured, machine-usable data that AI systems can actually work with."
+  },
+  {
+    "id": "what-are-search-scrape-and-interact",
+    "question": "What are Search, Scrape, and Interact?",
+    "answer": "These are Firecrawl's three core capabilities. Search finds relevant information on the web. Scrape turns websites into clean, structured, AI-usable data. Interact handles the harder cases where a system has to click, navigate, or operate a page to reach the information. Together they give AI systems a complete way to understand and use the live web."
+  },
+  {
+    "id": "does-firecrawl-work-with-ai-agents-and-mcps",
+    "question": "Does Firecrawl work with AI agents and MCPs?",
+    "answer": "Yes. Firecrawl has an official MCP server so agents in Cursor, Claude, Windsurf, and other MCP-compatible tools can search, scrape, and interact with the web directly. There's also a CLI for terminal workflows and agent skills for Claude Code and Codex that handle setup automatically. Over 400,000 MCP servers have been installed."
+  },
+  {
+    "id": "who-uses-firecrawl",
+    "question": "Who uses Firecrawl?",
+    "answer": "Over 1.25M developers and 150,000+ companies build with Firecrawl, including teams at Apple, Canva, and Lovable. We've served more than 5 billion requests powering deep research agents, RAG pipelines, lead enrichment, and AI workflows across the live web."
+  },
+  {
+    "id": "is-firecrawl-open-source",
+    "question": "Is Firecrawl open-source?",
+    "answer": "Yes. Firecrawl is the largest open source repo in the space with over 200K GitHub stars, making it one of the top 100 repos on GitHub. The SDKs alone see 2.5M+ weekly downloads across npm and PyPI. We're building this in the open, and the community adoption reflects that. You can check out the repository on GitHub."
+  },
+  {
+    "id": "what-is-the-difference-between-firecrawl-and-other-web-scrapers",
+    "question": "How is Firecrawl different from other tools in the space?",
+    "answer": "Firecrawl is not just a scraper or a search API — it's the infrastructure layer that helps AI systems find, read, and act on information across the live web. Search, scrape, and interact work together on top of deep web data infrastructure including crawling, rendering, extraction, and indexing. The result is reliable, AI-ready data that helps you spend fewer tokens and build better applications."
+  },
+  {
+    "id": "what-is-the-difference-between-the-open-source-version-and-the-hosted-version",
+    "question": "What is the difference between the open-source version and the hosted version?",
+    "answer": "Firecrawl's hosted version features Fire-engine, our proprietary infrastructure that handles proxies, rendering, and more to reliably deliver the data you need. The hosted version also includes interact capabilities for navigating pages, a dashboard for analytics, and everything is one API call away."
+  }
+]

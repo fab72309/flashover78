@@ -239,15 +239,14 @@ export default function Carpool() {
   };
 
   return (
-    <div className="space-y-5 fade-in">
-      <section className="surface-card p-5 overflow-hidden relative">
-        <div className="absolute inset-y-0 right-0 w-56 bg-gradient-to-l from-primary/10 to-transparent pointer-events-none" />
+    <div className="f78-carpool space-y-5 fade-in">
+      <section className="f78-module-intro f78-carpool-intro surface-card p-5 overflow-hidden relative">
         <div className="relative z-10 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-3xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-label-lg">
+              <div className="f78-module-eyebrow inline-flex items-center gap-2 text-primary text-label-lg">
                 <CarFront size={16} />
-                Co)Voiturage formateurs
+                Mobilité des formateurs
               </div>
               <h1 className="text-display-sm text-on-surface mt-3">Covoiturage</h1>
               <p className="text-body-lg text-on-surface-variant mt-2">
@@ -264,11 +263,11 @@ export default function Carpool() {
             </button>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="f78-mobility-actions grid gap-4 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => openComposer('offer')}
-              className="group flex min-h-32 w-full items-center justify-between gap-4 rounded-squircle border-2 border-primary bg-primary px-5 py-5 text-left text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="group flex min-h-32 w-full items-center justify-between gap-4 rounded-squircle border-2 border-primary bg-primary px-5 py-5 text-left text-white shadow-sm transition-colors hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <span className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15">
@@ -284,7 +283,7 @@ export default function Carpool() {
             <button
               type="button"
               onClick={() => openComposer('need')}
-              className="group flex min-h-32 w-full items-center justify-between gap-4 rounded-squircle border-2 border-secondary bg-secondary px-5 py-5 text-left text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-secondary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+              className="group flex min-h-32 w-full items-center justify-between gap-4 rounded-squircle border-2 border-secondary bg-secondary px-5 py-5 text-left text-white shadow-sm transition-colors hover:-translate-y-0.5 hover:bg-secondary/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
             >
               <span className="flex items-start gap-3">
                 <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15">
@@ -299,7 +298,7 @@ export default function Carpool() {
             </button>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="f78-metrics grid gap-3 md:grid-cols-3">
             <StatCard
               icon={<CarFront size={18} />}
               label="Publications actives"
@@ -313,12 +312,13 @@ export default function Carpool() {
             <StatCard icon={<CheckCircle2 size={18} />} label="Mes correspondances" value={correspondenceCount} />
           </div>
 
-          <div className="grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]">
+          <div className="f78-mobility-filters grid gap-3 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_auto]">
             <label className="relative block">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant" size={18} />
               <input
                 value={filters.search}
                 onChange={(event) => setFilters((current) => ({ ...current, search: event.target.value }))}
+                aria-label="Rechercher une publication de covoiturage"
                 placeholder="Ville, point de départ, formation, auteur..."
                 className="w-full rounded-full bg-surface-container-highest pl-10 pr-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant"
               />
@@ -328,6 +328,7 @@ export default function Carpool() {
               <input
                 value={filters.departureCity}
                 onChange={(event) => setFilters((current) => ({ ...current, departureCity: event.target.value }))}
+                aria-label="Filtrer par ville de départ"
                 placeholder="Filtrer par ville"
                 className="w-full rounded-full bg-surface-container-highest pl-10 pr-4 py-3 text-body-md text-on-surface placeholder:text-on-surface-variant"
               />
@@ -335,6 +336,7 @@ export default function Carpool() {
             <button
               type="button"
               onClick={() => setFilters((current) => ({ ...current, onlyActive: !current.onlyActive }))}
+              aria-pressed={filters.onlyActive}
               className={`px-4 py-3 rounded-full text-body-md transition-colors flex items-center justify-center gap-2 ${
                 filters.onlyActive ? 'btn-primary-gradient text-white' : 'bg-surface-container text-on-surface'
               }`}
@@ -350,6 +352,7 @@ export default function Carpool() {
                 key={kind}
                 type="button"
                 onClick={() => setFilters((current) => ({ ...current, kind }))}
+                aria-pressed={filters.kind === kind}
                 className={`px-3 py-2 rounded-full text-label-lg transition-colors ${
                   filters.kind === kind ? 'bg-on-surface text-surface' : 'bg-surface-container text-on-surface-variant'
                 }`}
@@ -751,7 +754,7 @@ function Meta({ icon, label }: { icon: React.ReactNode; label: string }) {
 
 function StatCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
-    <div className="rounded-squircle bg-surface-container p-4">
+    <div className="f78-metric rounded-squircle bg-surface-container p-4">
       <div className="flex items-center gap-2 text-primary"><span>{icon}</span><span className="text-label-lg">{label}</span></div>
       <div className="text-display-sm text-on-surface mt-3">{value}</div>
     </div>

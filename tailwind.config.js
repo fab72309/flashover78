@@ -1,3 +1,8 @@
+// Preserve opacity utilities (bg-primary/10, border-outline-variant/70) with theme variables.
+const themeColor = (token) => ({ opacityValue }) => opacityValue === undefined
+  ? `var(${token})`
+  : `color-mix(in srgb, var(${token}) calc(${opacityValue} * 100%), transparent)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
@@ -9,29 +14,29 @@ export default {
     extend: {
       colors: {
         primary: {
-          DEFAULT: 'var(--primary)',
-          light: 'var(--primary-light)',
-          dark: 'var(--primary-dark)',
-          container: 'var(--primary-container)',
+          DEFAULT: themeColor('--primary'),
+          light: themeColor('--primary-light'),
+          dark: themeColor('--primary-dark'),
+          container: themeColor('--primary-container'),
         },
-        secondary: 'var(--secondary)',
+        secondary: themeColor('--secondary'),
         surface: {
-          DEFAULT: 'var(--surface)',
+          DEFAULT: themeColor('--surface'),
           container: {
-            DEFAULT: 'var(--surface-container)',
-            low: 'var(--surface-container-low)',
-            lowest: 'var(--surface-container-lowest)',
-            high: 'var(--surface-container-high)',
-            highest: 'var(--surface-container-highest)',
+            DEFAULT: themeColor('--surface-container'),
+            low: themeColor('--surface-container-low'),
+            lowest: themeColor('--surface-container-lowest'),
+            high: themeColor('--surface-container-high'),
+            highest: themeColor('--surface-container-highest'),
           },
         },
         'on-surface': {
-          DEFAULT: 'var(--on-surface)',
-          variant: 'var(--on-surface-variant)',
+          DEFAULT: themeColor('--on-surface'),
+          variant: themeColor('--on-surface-variant'),
         },
         outline: {
-          DEFAULT: 'var(--outline)',
-          variant: 'var(--outline-variant)',
+          DEFAULT: themeColor('--outline'),
+          variant: themeColor('--outline-variant'),
         },
       },
       fontFamily: {

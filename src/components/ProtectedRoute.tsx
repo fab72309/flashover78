@@ -29,13 +29,13 @@ export default function ProtectedRoute({ children, requiredRole }: ProtectedRout
     return <Navigate to={APP_ROUTES.LOGIN} replace state={{ from: location }} />;
   }
 
-  if (requiredRole && !hasRole(user, requiredRole)) {
-    return <Navigate to={APP_ROUTES.SETTINGS} replace />;
+  const protectedContent = requiredRole && !hasRole(user, requiredRole)
+    ? <Navigate to={APP_ROUTES.SETTINGS} replace />
+    : <>{children}</>;
+
+  if (!isDevAuthBypassEnabled) {
+    return <AdminMfaGate>{protectedContent}</AdminMfaGate>;
   }
 
-  if (user.role === 'admin' && !isDevAuthBypassEnabled) {
-    return <AdminMfaGate>{children}</AdminMfaGate>;
-  }
-
-  return <>{children}</>;
+  return protectedContent;
 }

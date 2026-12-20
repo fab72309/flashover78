@@ -1,0 +1,207 @@
+/* Shared editorial presentation. Route scoping keeps other workspaces unchanged. */
+.f78-app-layout[data-f78-module] {
+  --f78-workspace-line: color-mix(in srgb, var(--outline-variant) 65%, transparent);
+  --f78-workspace-wash: color-mix(in srgb, var(--primary) 5%, var(--surface));
+}
+.f78-app-layout[data-f78-module] .f78-module-main { min-width: 0; max-width: 1500px; }
+.f78-app-layout[data-f78-module] .f78-workspace-marker { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; padding: 6px 0 24px; border-bottom: 1px solid var(--f78-workspace-line); font: 10px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: 1.1px; color: var(--on-surface-variant); }
+.f78-app-layout[data-f78-module] .f78-workspace-marker > span:first-child { color: var(--primary); }
+.f78-app-layout[data-f78-module] .f78-workspace-wordmark { margin-left: auto; font-size: 9px; letter-spacing: 1.2px; }
+.f78-app-layout[data-f78-module] .surface-card { border: 1px solid var(--f78-workspace-line); border-radius: 6px; box-shadow: none; }
+.f78-app-layout[data-f78-module] .surface-card:hover { box-shadow: none; }
+.f78-app-layout[data-f78-module] :is(.rounded-squircle, .rounded-squircle-lg) { border-radius: 6px; }
+.f78-app-layout[data-f78-module] .rounded-squircle-sm { border-radius: 5px; }
+.f78-app-layout[data-f78-module] :is(.shadow-ambient-sm, .shadow-ambient, .shadow-ambient-lg) { box-shadow: none; }
+.f78-app-layout[data-f78-module] .btn-primary-gradient { background: var(--primary); border-radius: 6px; box-shadow: none; }
+.f78-app-layout[data-f78-module] .btn-primary-gradient:hover { background: var(--primary-dark); filter: none; }
+.f78-app-layout[data-f78-module] .btn-primary-gradient:active { filter: none; }
+.f78-app-layout[data-f78-module] :is(h1, h2, h3) { font-weight: 500; }
+.f78-app-layout[data-f78-module] h1 { font-size: clamp(29px, 2.8vw, 40px); line-height: 1.16; letter-spacing: -1.35px; }
+.f78-app-layout[data-f78-module] h2 { letter-spacing: -.4px; }
+.f78-app-layout[data-f78-module] :is(.f78-page-intro, .f78-module-intro) { border: 0; border-radius: 0; background: transparent; padding: 0 0 30px; box-shadow: none; border-bottom: 1px solid var(--f78-workspace-line); overflow: visible; }
+.f78-app-layout[data-f78-module] .f78-page-intro p { font-size: 13px; line-height: 23px; max-width: 720px; margin-top: 15px; }
+.f78-app-layout[data-f78-module] .f78-module-intro h1 { margin-top: 17px; }
+.f78-app-layout[data-f78-module] .f78-module-intro h1 + p { font-size: 13px; line-height: 23px; max-width: 720px; margin-top: 15px; }
+.f78-app-layout[data-f78-module] .f78-module-eyebrow { font: 10px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .8px; color: var(--on-surface-variant); }
+.f78-app-layout[data-f78-module] .f78-module-eyebrow svg { width: 15px; height: 15px; color: var(--primary); }
+.f78-app-layout[data-f78-module] .f78-module-main :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]), select, textarea) { border: 1px solid var(--f78-workspace-line); border-radius: 6px; background: var(--surface-container-lowest); box-shadow: none; }
+.f78-app-layout[data-f78-module] .f78-module-main :is(input, select, textarea):disabled { opacity: .6; cursor: not-allowed; }
+.f78-app-layout[data-f78-module] .f78-module-main :is(button, a, input, select, textarea):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.f78-app-layout[data-f78-module] .f78-module-main button.rounded-full { border-radius: 6px; }
+.f78-app-layout[data-f78-module] .f78-app-sidebar { border-color: var(--f78-workspace-line); }
+.f78-app-layout[data-f78-module] .f78-app-sidebar nav a { border-radius: 5px; font-size: 13px; }
+.f78-app-layout[data-f78-module] .f78-app-sidebar nav a > span { font-size: 13px; }
+.f78-app-layout[data-f78-module] .f78-app-bottomnav .glass { background: var(--surface-container-lowest); box-shadow: none; backdrop-filter: none; }
+/* Numeric summaries keep real values and status colors. */
+.f78-app-layout[data-f78-module] .f78-metrics { gap: 0; border: 1px solid var(--f78-workspace-line); border-radius: 6px; overflow: hidden; background: var(--surface-container-lowest); }
+.f78-app-layout[data-f78-module] .f78-metrics > .f78-metric { border: 0; border-right: 1px solid var(--f78-workspace-line); border-radius: 0; background: transparent; padding: 24px; }
+.f78-app-layout[data-f78-module] .f78-metrics > .f78-metric:last-child { border-right: 0; }
+.f78-app-layout[data-f78-module] .f78-metric :is(.text-2xl, .text-display-sm) { font-size: 32px; font-weight: 500; line-height: 1.2; letter-spacing: -1px; }
+.f78-app-layout[data-f78-module] .f78-metric .text-label-sm { font-size: 11px; letter-spacing: 0; }
+/* Calendar: same component, date selection, view switches and event markers. */
+.f78-app-layout[data-f78-module] .f78-calendar-intro > div > div:first-child > .grid { min-width: 220px; }
+.f78-app-layout[data-f78-module] .f78-calendar-intro .f78-metric { background: var(--surface-container-lowest); border: 1px solid var(--f78-workspace-line); padding: 15px 20px; }
+.f78-app-layout[data-f78-module] .f78-calendar-intro .f78-metric .text-display-sm { font-size: 28px; }
+.f78-app-layout[data-f78-module] .f78-calendar-toolbar { padding-top: 8px; align-items: center; gap: 16px; }
+.f78-app-layout[data-f78-module] .f78-calendar-toolbar > div:first-child { gap: 4px; border: 1px solid var(--f78-workspace-line); border-radius: 6px; padding: 4px; background: var(--surface-container-lowest); }
+.f78-app-layout[data-f78-module] .f78-calendar-toolbar > div:first-child button { border-radius: 4px; padding: 8px 14px; font-size: 12px; background: transparent; }
+.f78-app-layout[data-f78-module] .f78-calendar-toolbar > div:first-child button[aria-pressed=true] { background: var(--primary); color: var(--surface-container-lowest); }
+.f78-app-layout[data-f78-module] .calendar-shell { border-radius: 0; background: transparent; }
+.f78-app-layout[data-f78-module] .calendar-editorial .react-calendar__navigation { padding-bottom: 20px; border-bottom: 1px solid var(--f78-workspace-line); }
+.f78-app-layout[data-f78-module] .calendar-editorial .react-calendar__navigation button { border-radius: 5px; }
+.f78-app-layout[data-f78-module] .calendar-heading-month { font-size: 24px; font-weight: 500; letter-spacing: -.7px; }
+.f78-app-layout[data-f78-module] .calendar-heading-year { font-size: 13px; font-weight: 400; }
+.f78-app-layout[data-f78-module] .calendar-editorial .react-calendar__tile { border-radius: 4px; transition: background-color .18s; }
+.f78-app-layout[data-f78-module] .calendar-editorial .calendar-tile-selected, .f78-app-layout[data-f78-module] .calendar-editorial .react-calendar__tile--active { background: var(--f78-workspace-wash); box-shadow: inset 0 0 0 1px var(--primary); color: var(--on-surface); }
+.f78-app-layout[data-f78-module] .calendar-editorial .react-calendar__tile:enabled:hover { background: var(--f78-workspace-wash); }
+.f78-app-layout[data-f78-module] .calendar-editorial .calendar-tile-today abbr { color: var(--primary); }
+.f78-app-layout[data-f78-module] .calendar-editorial .react-calendar__month-view__weekdays__weekday { font-weight: 500; font-size: 10px; }
+/* Brûlage: all five original entry points, with the original medical selection. */
+.f78-app-layout[data-f78-module] .f78-brulage-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--f78-workspace-line); border-left: 1px solid var(--f78-workspace-line); }
+.f78-app-layout[data-f78-module] .f78-brulage-tool { display: flex; flex-direction: column; align-items: flex-start; min-height: 230px; padding: 30px; text-align: left; border-right: 1px solid var(--f78-workspace-line); border-bottom: 1px solid var(--f78-workspace-line); background: var(--surface-container-lowest); transition: background .2s; }
+.f78-app-layout[data-f78-module] .f78-brulage-tool:hover { background: var(--f78-workspace-wash); }
+.f78-app-layout[data-f78-module] .f78-brulage-tool-featured { grid-column: 1 / -1; min-height: 215px; background: var(--f78-workspace-wash); }
+.f78-app-layout[data-f78-module] .f78-brulage-tool-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--primary); width: 100%; margin-bottom: 24px; }
+.f78-app-layout[data-f78-module] .f78-brulage-tool-top > span { font: 10px ui-monospace, SFMono-Regular, Consolas, monospace; color: var(--on-surface-variant); }
+.f78-app-layout[data-f78-module] .f78-brulage-tool-title { font-size: 21px; font-weight: 500; letter-spacing: -.5px; }
+.f78-app-layout[data-f78-module] .f78-brulage-tool-description { font-size: 13px; line-height: 22px; color: var(--on-surface-variant); margin: 10px 0 22px; }
+.f78-app-layout[data-f78-module] .f78-brulage-tool-link { display: flex; align-items: center; gap: 12px; margin-top: auto; font-size: 11px; color: var(--primary); }
+.f78-app-layout[data-f78-module] .f78-brulage-tool-featured .f78-brulage-tool-title { font-size: 28px; }
+.f78-app-layout[data-f78-module] .f78-document-hub-heading { padding-bottom: 26px; border-bottom: 1px solid var(--f78-workspace-line); }
+.f78-app-layout[data-f78-module] .f78-document-hub-heading p.text-body-lg { font-size: 13px; line-height: 23px; }
+.f78-app-layout[data-f78-module] .f78-document-section { border: 1px solid var(--f78-workspace-line); }
+/* Mobility: distinguish publishing an offer from requesting a trip. */
+.f78-app-layout[data-f78-module] .f78-mobility-actions { gap: 16px; }
+.f78-app-layout[data-f78-module] .f78-mobility-actions > button { border: 1px solid var(--f78-workspace-line); border-radius: 6px; min-height: 144px; box-shadow: none; transform: none; padding: 26px; }
+.f78-app-layout[data-f78-module] .f78-mobility-actions > button:first-child { background: var(--primary); color: var(--surface-container-lowest); }
+.f78-app-layout[data-f78-module] .f78-mobility-actions > button:first-child:hover { background: var(--primary-dark); }
+.f78-app-layout[data-f78-module] .f78-mobility-actions > button:last-child { background: var(--surface-container-lowest); color: var(--on-surface); }
+.f78-app-layout[data-f78-module] .f78-mobility-actions > button:last-child:hover { background: var(--f78-workspace-wash); }
+.f78-app-layout[data-f78-module] .f78-mobility-actions > button:last-child .text-white\/85 { color: var(--on-surface-variant); }
+.f78-app-layout[data-f78-module] .f78-mobility-actions > button:last-child .bg-white\/15 { color: var(--primary); background: var(--f78-workspace-wash); }
+.f78-app-layout[data-f78-module] .f78-mobility-actions .text-headline-sm { font-size: 17px; font-weight: 500; letter-spacing: -.3px; }
+.f78-app-layout[data-f78-module] .f78-mobility-actions .text-body-md { font-size: 12px; line-height: 21px; }
+.f78-app-layout[data-f78-module] .f78-mobility-filters { padding-top: 4px; }
+.f78-app-layout[data-f78-module] .f78-carpool-intro [aria-label="Filtrer par type de publication"] { gap: 4px; }
+.f78-app-layout[data-f78-module] .f78-carpool-intro [aria-label="Filtrer par type de publication"] button { border-radius: 5px; font-size: 12px; padding: 9px 16px; }
+.f78-app-layout[data-f78-module] .f78-carpool-intro [aria-label="Filtrer par type de publication"] button[aria-pressed=true] { background: var(--f78-workspace-wash); color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+/* Catalogue and dashboard preserve per-item actions and status badges. */
+.f78-app-layout[data-f78-module] .f78-filter-panel { padding: 22px; }
+.f78-app-layout[data-f78-module] .f78-document-card { border-color: var(--f78-workspace-line); border-radius: 6px; padding: 24px; }
+.f78-app-layout[data-f78-module] .f78-document-card h3 { font-size: 18px; line-height: 25px; }
+.f78-app-layout[data-f78-module] .f78-dashboard-heading { position: relative; }
+.f78-app-layout[data-f78-module] .f78-dashboard-heading .f78-page-intro { flex: 1; padding-right: 50px; }
+.f78-app-layout[data-f78-module] .f78-dashboard-heading > button { position: absolute; right: 0; top: 0; border: 1px solid var(--f78-workspace-line); background: var(--surface-container-lowest); border-radius: 5px; }
+.f78-app-layout[data-f78-module] .f78-dashboard-columns { gap: 28px; padding-top: 12px; }
+.f78-app-layout[data-f78-module] .f78-dashboard-columns > section > div:first-child { padding-bottom: 18px; border-bottom: 1px solid var(--f78-workspace-line); }
+@media (min-width: 1024px) {
+  .f78-app-layout[data-f78-module] .f78-app-header { display: none; }
+  .f78-app-layout[data-f78-module] .f78-module-main { padding-top: 38px; }
+}
+@media (max-width: 767px) {
+  .f78-app-layout[data-f78-module] .f78-workspace-marker { margin-bottom: 24px; padding: 0 0 20px; gap: 14px; font-size: 9px; }
+  .f78-app-layout[data-f78-module] .f78-workspace-wordmark { font-size: 8px; }
+  .f78-app-layout[data-f78-module] h1 { font-size: 29px; letter-spacing: -.9px; }
+  .f78-app-layout[data-f78-module] .f78-page-intro p { font-size: 12px; line-height: 21px; }
+  .f78-app-layout[data-f78-module] :is(.f78-page-intro, .f78-module-intro) { padding-bottom: 24px; }
+  .f78-app-layout[data-f78-module] .f78-module-intro h1 + p { font-size: 12px; line-height: 21px; }
+  .f78-app-layout[data-f78-module] .f78-module-main :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-size: 16px; min-width: 0; }
+  .f78-app-layout[data-f78-module] .f78-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .f78-app-layout[data-f78-module] .f78-metrics > .f78-metric { padding: 19px; border-bottom: 1px solid var(--f78-workspace-line); }
+  .f78-app-layout[data-f78-module] .f78-metrics > .f78-metric:nth-child(2n) { border-right: 0; }
+  .f78-app-layout[data-f78-module] .f78-metrics > .f78-metric:nth-last-child(-n+2) { border-bottom: 0; }
+  .f78-app-layout[data-f78-module] .f78-carpool .f78-metrics { grid-template-columns: 1fr; }
+  .f78-app-layout[data-f78-module] .f78-carpool .f78-metrics > .f78-metric { border-right: 0; border-bottom: 1px solid var(--f78-workspace-line); }
+  .f78-app-layout[data-f78-module] .f78-carpool .f78-metrics > .f78-metric:last-child { border-bottom: 0; }
+  .f78-app-layout[data-f78-module] .f78-calendar-toolbar { align-items: stretch; }
+  .f78-app-layout[data-f78-module] .f78-calendar-filters { flex-basis: 100%; flex-direction: column; }
+  .f78-app-layout[data-f78-module] .f78-calendar-filters > select { max-width: none; width: 100%; }
+  .f78-app-layout[data-f78-module] .calendar-heading-month { font-size: 21px; }
+  .f78-app-layout[data-f78-module] .calendar-shell { padding: 0; }
+  .f78-app-layout[data-f78-module] .f78-brulage-tools { grid-template-columns: 1fr; }
+  .f78-app-layout[data-f78-module] .f78-brulage-tool { padding: 25px; min-height: 215px; }
+  .f78-app-layout[data-f78-module] .f78-brulage-tool-top { margin-bottom: 20px; }
+  .f78-app-layout[data-f78-module] .f78-brulage-tool-title { font-size: 20px; }
+  .f78-app-layout[data-f78-module] .f78-brulage-tool-featured .f78-brulage-tool-title { font-size: 24px; }
+  .f78-app-layout[data-f78-module] .f78-brulage-tool-description { font-size: 12px; line-height: 21px; }
+  .f78-app-layout[data-f78-module] .f78-mobility-actions > button { padding: 22px; min-height: 140px; }
+  .f78-app-layout[data-f78-module] .f78-filter-panel, .f78-app-layout[data-f78-module] .f78-document-card { padding: 20px; }
+}
+/* Explicit backdrop and contrast also work with CSS-variable color tokens. */
+.f78-app-layout[data-f78-module] [role=dialog][aria-modal=true].fixed.inset-0 { background: color-mix(in srgb, var(--on-surface) 45%, transparent); }
+.dark .f78-app-layout[data-f78-module] .btn-primary-gradient { color: var(--surface-container-lowest); }
+.dark .f78-app-layout[data-f78-module] .btn-primary-gradient .text-white { color: inherit; }
+.dark .f78-app-layout[data-f78-module] .f78-mobility-actions > button:first-child .text-white\/85 { color: inherit; opacity: .85; }
+/* The mobile bar is a compact landmark; the page keeps the main title. */
+.f78-app-layout[data-f78-module] .f78-app-header h1 { font-size: 17px; font-weight: 500; line-height: 24px; letter-spacing: -.3px; }
+/* Personal settings and administration reuse the same route-scoped system. */
+.f78-app-layout[data-f78-module] :is(.f78-account, .f78-settings, .f78-admin-home, .f78-admin-page) { min-width: 0; }
+.f78-app-layout[data-f78-module] .f78-account-profile { padding: 28px; }
+.f78-app-layout[data-f78-module] .f78-account-profile > h2 { margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--f78-workspace-line); font-size: 21px; }
+.f78-app-layout[data-f78-module] .f78-account-profile-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.f78-app-layout[data-f78-module] .f78-account-profile-body > :not([hidden]) { margin-top: 0; margin-bottom: 0; min-width: 0; }
+.f78-app-layout[data-f78-module] :is(.f78-account-identity, .f78-account-facts, .f78-account-actions) { grid-column: 1 / -1; }
+.f78-app-layout[data-f78-module] .f78-account-identity { background: var(--f78-workspace-wash); border: 1px solid var(--f78-workspace-line); padding: 22px; }
+.f78-app-layout[data-f78-module] .f78-account-identity > div:last-child { min-width: 0; overflow-wrap: anywhere; }
+.f78-app-layout[data-f78-module] .f78-account-identity h3 { font-size: 21px; }
+.f78-app-layout[data-f78-module] .f78-account-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--f78-workspace-line); border-radius: 6px; }
+.f78-app-layout[data-f78-module] .f78-account-facts > div { background: transparent; padding: 20px; border-right: 1px solid var(--f78-workspace-line); border-radius: 0; min-width: 0; overflow-wrap: anywhere; }
+.f78-app-layout[data-f78-module] .f78-account-facts > div:last-child { border-right: 0; }
+.f78-app-layout[data-f78-module] .f78-account-facts h3 { font-size: 12px; font-weight: 500; }
+.f78-app-layout[data-f78-module] .f78-account-facts p { font-size: 12px; line-height: 21px; }
+.f78-app-layout[data-f78-module] .f78-account-security > h3, .f78-app-layout[data-f78-module] .f78-account-actions > h3 { font-weight: 500; font-size: 17px; letter-spacing: -.3px; margin-bottom: 22px; }
+.f78-app-layout[data-f78-module] .f78-account-security form { max-width: none; }
+.f78-app-layout[data-f78-module] .f78-account-security button[type=submit] { min-height: 44px; margin-top: 22px; font-size: 12px; }
+.f78-app-layout[data-f78-module] .f78-account-actions > button { border-radius: 6px; min-height: 44px; font-size: 12px; }
+.f78-app-layout[data-f78-module] .f78-account > section:not(.f78-page-intro):not(.f78-account-profile) { padding: 28px; border: 1px solid var(--f78-workspace-line); border-radius: 6px; background: var(--surface-container-lowest); }
+.f78-app-layout[data-f78-module] .f78-account > section:not(.f78-page-intro) h2 { font-size: 21px; }
+.f78-app-layout[data-f78-module] .f78-settings-grid { gap: 0; border-top: 1px solid var(--f78-workspace-line); border-left: 1px solid var(--f78-workspace-line); }
+.f78-app-layout[data-f78-module] .f78-settings-grid .f78-settings-card { padding: 28px; min-height: 180px; border: 0; border-right: 1px solid var(--f78-workspace-line); border-bottom: 1px solid var(--f78-workspace-line); border-radius: 0; }
+.f78-app-layout[data-f78-module] .f78-settings-grid a:hover { background: var(--f78-workspace-wash); }
+.f78-app-layout[data-f78-module] .f78-settings-card h2 { font-size: 19px; line-height: 25px; }
+.f78-app-layout[data-f78-module] .f78-settings-card p { font-size: 12px; line-height: 22px; }
+.f78-app-layout[data-f78-module] .f78-settings-card button[role=switch] { margin-top: 2px; min-height: 32px; border-radius: 9999px; }
+.f78-app-layout[data-f78-module] .f78-settings-about { padding: 26px 28px; }
+.f78-app-layout[data-f78-module] .f78-settings-about h2 { font-size: 18px; }
+.f78-app-layout[data-f78-module] .f78-admin-access { font: 10px ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .8px; color: var(--on-surface-variant); }
+.f78-app-layout[data-f78-module] .f78-admin-access svg { color: var(--primary); }
+.f78-app-layout[data-f78-module] .f78-admin-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--f78-workspace-line); border-left: 1px solid var(--f78-workspace-line); }
+.f78-app-layout[data-f78-module] .f78-admin-shortcut { padding: 30px; min-height: 265px; border: 0; border-right: 1px solid var(--f78-workspace-line); border-bottom: 1px solid var(--f78-workspace-line); border-radius: 0; }
+.f78-app-layout[data-f78-module] .f78-admin-shortcut:hover { background: var(--f78-workspace-wash); }
+.f78-app-layout[data-f78-module] .f78-admin-shortcut h2 { font-size: 21px; line-height: 28px; }
+.f78-app-layout[data-f78-module] .f78-admin-shortcut p { font-size: 13px; line-height: 23px; max-width: 420px; }
+.f78-app-layout[data-f78-module] .f78-admin-shortcut > span { font-size: 11px; font-weight: 500; }
+.f78-app-layout[data-f78-module] .f78-admin-back { padding-inline: 0; font-size: 12px; }
+.f78-app-layout[data-f78-module] .f78-admin-page > section:not(.f78-page-intro) { padding: 28px; }
+.f78-app-layout[data-f78-module] .f78-admin-page :is(fieldset, label, article) { min-width: 0; }
+.f78-app-layout[data-f78-module] .f78-admin-page [role=tablist] { gap: 4px; padding: 4px; border: 1px solid var(--f78-workspace-line); border-radius: 6px; }
+.f78-app-layout[data-f78-module] .f78-admin-page [role=tab] { border-radius: 4px; font-size: 12px; }
+.f78-app-layout[data-f78-module] .f78-admin-page [role=tab][aria-selected=false] { background: transparent; }
+.f78-app-layout[data-f78-module] .f78-admin-record { padding: 24px; border: 1px solid var(--f78-workspace-line); border-radius: 6px; background: var(--surface-container-lowest); }
+.f78-app-layout[data-f78-module] .f78-admin-record h3 { font-size: 17px; }
+.f78-app-layout[data-f78-module] .f78-admin-record fieldset > div > label { border: 1px solid var(--f78-workspace-line); background: var(--surface-container-low); }
+.f78-app-layout[data-f78-module] .f78-admin-page [role=listitem] { border-radius: 6px; }
+.f78-app-layout[data-f78-module] .f78-admin-audit-table { border: 1px solid var(--f78-workspace-line); border-radius: 6px; }
+.f78-app-layout[data-f78-module] .f78-admin-audit-table table { min-width: 610px; }
+.f78-app-layout[data-f78-module] .f78-admin-audit-table th { background: var(--surface-container-low); font-size: 11px; font-weight: 500; padding: 18px; }
+.f78-app-layout[data-f78-module] .f78-admin-audit-table td { font-size: 12px; padding: 18px; }
+.dark .f78-app-layout[data-f78-module=admin] button.bg-primary { color: var(--surface-container-lowest); }
+@media (max-width: 900px) {
+  .f78-app-layout[data-f78-module] .f78-account-profile-body { grid-template-columns: 1fr; }
+}
+@media (max-width: 767px) {
+  .f78-app-layout[data-f78-module] .f78-account-profile, .f78-app-layout[data-f78-module] .f78-account > section:not(.f78-page-intro):not(.f78-account-profile), .f78-app-layout[data-f78-module] .f78-admin-page > section:not(.f78-page-intro) { padding: 22px; }
+  .f78-app-layout[data-f78-module] .f78-account-profile-body { gap: 24px; }
+  .f78-app-layout[data-f78-module] .f78-account-identity { padding: 18px; gap: 14px; }
+  .f78-app-layout[data-f78-module] .f78-account-identity h3 { font-size: 18px; }
+  .f78-app-layout[data-f78-module] .f78-account-identity p { font-size: 12px; }
+  .f78-app-layout[data-f78-module] .f78-account-facts { grid-template-columns: 1fr; }
+  .f78-app-layout[data-f78-module] .f78-account-facts > div { border-right: 0; border-bottom: 1px solid var(--f78-workspace-line); }
+  .f78-app-layout[data-f78-module] .f78-account-facts > div:last-child { border-bottom: 0; }
+  .f78-app-layout[data-f78-module] .f78-settings-grid { grid-template-columns: 1fr; }
+  .f78-app-layout[data-f78-module] .f78-settings-grid .f78-settings-card { padding: 24px; min-height: 165px; }
+  .f78-app-layout[data-f78-module] .f78-settings-about { padding: 24px; }
+  .f78-app-layout[data-f78-module] .f78-admin-shortcuts { grid-template-columns: 1fr; }
+  .f78-app-layout[data-f78-module] .f78-admin-shortcut { min-height: 240px; padding: 26px; }
+  .f78-app-layout[data-f78-module] .f78-admin-record { padding: 20px; }
+}

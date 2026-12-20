@@ -81,8 +81,8 @@ export default function Sidebar({
   const menuItems: MenuItem[] = [
     { icon: <Home size={20} />, label: 'Accueil', path: APP_ROUTES.HOME },
     { icon: <CalendarIcon size={20} />, label: 'Calendrier', path: APP_ROUTES.CALENDAR },
-    { icon: <CarFront size={20} />, label: 'Co-voiturage', path: APP_ROUTES.CARPOOL },
-    { icon: <Flame size={20} />, label: 'Brulage', path: APP_ROUTES.BRULAGE },
+    { icon: <CarFront size={20} />, label: 'Covoiturage', path: APP_ROUTES.CARPOOL },
+    { icon: <Flame size={20} />, label: 'Brûlage', path: APP_ROUTES.BRULAGE },
     { icon: <Book size={20} />, label: 'Ressources', path: APP_ROUTES.RESOURCES },
     { icon: <LayoutDashboard size={20} />, label: 'Tableau de bord', path: APP_ROUTES.DASHBOARD },
   ];
@@ -130,7 +130,7 @@ export default function Sidebar({
 
       {/* Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-full w-[300px] bg-surface-container-lowest z-[101] transform transition-[width,transform] duration-300 ease-in-out shadow-ambient-lg sidebar-content rounded-r-squircle-lg lg:w-[var(--desktop-sidebar-width)] lg:translate-x-0 lg:rounded-none lg:border-r lg:border-outline-variant/70 lg:shadow-none ${
+        className={`f78-app-sidebar fixed top-0 left-0 h-full w-[300px] bg-surface-container-lowest z-[101] transform transition-[width,transform] duration-300 ease-in-out shadow-ambient-lg sidebar-content rounded-r-squircle-lg lg:w-[var(--desktop-sidebar-width)] lg:translate-x-0 lg:rounded-none lg:border-r lg:border-outline-variant/70 lg:shadow-none ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
         style={{ '--desktop-sidebar-width': `${effectiveDesktopWidth}px` } as CSSProperties}
@@ -223,7 +223,7 @@ export default function Sidebar({
                 to={item.path}
                 onClick={onClose}
                 title={isDesktopCollapsed ? item.label : undefined}
-                className={`flex items-center mx-3 px-4 py-3 rounded-squircle-sm transition-all duration-200 ${collapsedCenterClass} ${
+                className={`flex items-center mx-3 px-4 py-3 rounded-squircle-sm transition-colors duration-200 ${collapsedCenterClass} ${
                   isActive(item.path)
                     ? 'bg-primary/10 text-primary font-semibold'
                     : 'text-on-surface-variant hover:bg-surface-container'

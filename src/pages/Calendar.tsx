@@ -161,7 +161,7 @@ function CalendarPage() {
         setView(v);
         setCurrentDate(selectedDate);
       }}
-      className={`px-4 py-2 rounded-full text-label-lg transition-all duration-200 ${
+      className={`px-4 py-2 rounded-full text-label-lg transition-colors duration-200 ${
         view === v
           ? 'bg-primary text-white shadow-ambient-sm'
           : 'bg-surface-container text-on-surface-variant hover:bg-surface-container-high'
@@ -172,13 +172,12 @@ function CalendarPage() {
   );
 
   return (
-    <div className="min-h-screen space-y-5 relative pb-20 fade-in">
-      <section className="surface-card p-4 md:p-5 overflow-hidden relative">
-        <div className="absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-primary/10 to-transparent pointer-events-none" />
+    <div className="f78-calendar space-y-5 relative pb-20 fade-in">
+      <section className="f78-module-intro f78-calendar-intro surface-card p-4 md:p-5 overflow-hidden relative">
         <div className="relative z-10 space-y-5">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-label-lg">
+              <div className="f78-module-eyebrow inline-flex items-center gap-2 text-primary text-label-lg">
                 <CalendarDays size={16} />
                 Vue planning
               </div>
@@ -193,17 +192,18 @@ function CalendarPage() {
             )}
           </div>
 
-          <div className="flex flex-wrap justify-between gap-3">
+          <div className="f78-calendar-toolbar flex flex-wrap justify-between gap-3">
             <div className="flex flex-wrap gap-2">
               {viewButton('month', 'Mois')}
               {viewButton('week', 'Semaine')}
               {viewButton('day', 'Jour')}
             </div>
 
-            <div className="flex min-w-0 flex-1 max-w-3xl w-full gap-2 md:w-auto">
+            <div className="f78-calendar-filters flex min-w-0 flex-1 max-w-3xl w-full gap-2 md:w-auto">
               <div className="relative min-w-0 flex-1">
                 <input
                   type="text"
+                  aria-label="Rechercher un événement, un lieu, une formation"
                   placeholder="Rechercher un événement, un lieu, une formation"
                   className="w-full p-3 pl-11 bg-surface-container-highest rounded-full text-body-md text-on-surface placeholder:text-on-surface-variant"
                   value={search}
@@ -214,7 +214,7 @@ function CalendarPage() {
               <select
                 value={trainerLevelFilter}
                 onChange={(event) => setTrainerLevelFilter(event.target.value as TrainerLevel | 'all')}
-                className="max-w-[12rem] rounded-full bg-surface-container-highest px-4 py-3 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
+                className="max-w-[12rem] rounded-full bg-surface-container-highest px-4 py-3 text-body-md text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 aria-label="Filtrer le calendrier par fonction formateur"
               >
                 <option value="all">Toutes les fonctions</option>
@@ -553,7 +553,7 @@ function CalendarPage() {
 
 function MetricCard({ label, value, icon }: { label: string; value: number; icon: React.ReactNode }) {
   return (
-    <div className="rounded-squircle bg-surface-container p-4">
+    <div className="f78-metric rounded-squircle bg-surface-container p-4">
       <div className="flex items-center gap-2 text-primary text-label-lg">{icon}<span>{label}</span></div>
       <div className="text-display-sm text-on-surface mt-2">{value}</div>
     </div>

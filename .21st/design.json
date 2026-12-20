@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "project": {
+    "name": "firefighter-app",
+    "productType": "Espace de travail des formateurs incendie de structure du SDIS 78",
+    "stack": [
+      "react",
+      "tailwind-v3",
+      "vite"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/index.css"
+    ],
+    "components": [],
+    "assets": [
+      "public/images"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light-and-dark",
+    "colors": {
+      "--primary": {
+        "value": "#ff8a65",
+        "source": "src/index.css"
+      },
+      "--primary-light": {
+        "value": "#ffab91",
+        "source": "src/index.css"
+      },
+      "--primary-dark": {
+        "value": "#e85d35",
+        "source": "src/index.css"
+      },
+      "--primary-container": {
+        "value": "#b93813",
+        "source": "src/index.css"
+      },
+      "--secondary": {
+        "value": "#a8c3cf",
+        "source": "src/index.css"
+      }
+    },
+    "typography": {},
+    "spacing": {
+      "--surface-container": {
+        "value": "#242728",
+        "source": "src/index.css"
+      },
+      "--surface-container-low": {
+        "value": "#1c1f20",
+        "source": "src/index.css"
+      },
+      "--surface-container-lowest": {
+        "value": "#101213",
+        "source": "src/index.css"
+      },
+      "--surface-container-high": {
+        "value": "#2d3031",
+        "source": "src/index.css"
+      },
+      "--surface-container-highest": {
+        "value": "#363a3b",
+        "source": "src/index.css"
+      }
+    },
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [
+      "React Router Link et routes APP_ROUTES",
+      "Icônes lucide-react existantes",
+      "Logo LOGO_PATHS.default",
+      "OperationalOverview, AuthForm et formulaires métier existants"
+    ],
+    "patterns": [
+      "WorkspaceStyles.css, limité aux huit espaces via Layout et data-f78-module"
+    ]
+  },
+  "constraints": {
+    "must": [
+      "Conserver les protections des routes, les rôles et les contrôles MFA existants.",
+      "Utiliser les contenus métier, le logo local et les variables CSS de Flashover78.",
+      "Conserver les chargements, erreurs, états vides et préférences d’affichage de l’accueil."
+    ],
+    "avoid": []
+  },
+  "decisions": [
+    {
+      "decision": "Reproduce the 18 supplied Firecrawl captures at the public root, without brand adaptation; preserve operational routes and isolate all captured CSS.",
+      "source": "Explicit user request, 2026-12-19"
+    },
+    {
+      "decision": "Remplacer la reproduction Firecrawl affichée par une interface Flashover78 : grille éditoriale claire, orange brûlé issu de --primary, typographie native du projet, logo des formateurs ; harmoniser la connexion et l’accueil connecté sans modifier les services métier. Les captures d’origine restent dans les sources, hors du rendu et du bundle actifs.",
+      "source": "Demande utilisateur : adapter à Flashover78 en conservant les fonctionnalités existantes."
+    },
+    {
+      "decision": "Étendre la grille éditoriale Flashover78 aux modules calendrier, brûlage, covoiturage, ressources et tableau de bord, ainsi qu’à leurs sous-pages. Styles communs limités par data-f78-module, panneaux à bordure fine, titres sobres, boutons pleins, métriques alignées et navigation compacte ; conserver les statuts, dates sélectionnées, contrôles et services existants.",
+      "source": "Demande utilisateur : harmoniser les cinq modules sans perdre leurs fonctionnalités."
+    },
+    {
+      "decision": "Étendre le système visuel à Mon compte, Paramètres et aux quatre sous-pages d’administration. Utiliser huit repères de navigation, faire correspondre la route admin avant settings, organiser les formulaires du compte en colonnes sur grand écran, conserver les historiques et distinguer les actions sensibles. Les gardes, services et gestionnaires restent inchangés.",
+      "source": "Demande utilisateur : harmoniser compte, paramètres et administration sans changer les fonctionnalités ni les droits d’accès."
+    },
+    {
+      "decision": "Corriger les utilitaires de transparence Tailwind avec les variables de thème, déclarer color-scheme et --on-primary, adapter les statuts au sombre, conserver les fonds de dialogue noirs et rendre le focus clavier explicite. Contrôle mobile à 320/390 px et sombre à 390/1440 px, avec restauration du thème clair initial.",
+      "source": "Demande utilisateur : vérifier et corriger la cohérence mobile/sombre sans modifier les fonctionnalités ni les droits."
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "design.colorMode:light-and-dark",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/index.css"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v3",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-12-19T03:56:51.557Z"
+}

@@ -185,20 +185,20 @@ export default function Resources() {
   };
 
   return (
-    <div className="space-y-6 fade-in">
+    <div className="f78-resources space-y-6 fade-in">
       <PageIntro
-        title="Documents"
+        title="Ressources"
         subtitle="Référentiels, supports de formation et ressources opérationnelles à jour."
       />
 
-      <section className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="État documentaire">
+      <section className="f78-metrics grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="État documentaire">
         <CatalogMetric icon={<BookOpen size={19} />} value={catalog.length} label="Documents" />
         <CatalogMetric icon={<CalendarClock size={19} />} value={expiringCount} label="À échéance" />
         <CatalogMetric icon={<AlertTriangle size={19} />} value={expiredCount} label="Expirés" tone="danger" />
         <CatalogMetric icon={<Download size={19} />} value={offlineCount} label="Hors ligne" />
       </section>
 
-      <section className="surface-card p-4 lg:p-5" aria-label="Filtres documentaires">
+      <section className="f78-filter-panel surface-card p-4 lg:p-5" aria-label="Filtres documentaires">
         <div className="grid gap-3 md:grid-cols-2 2xl:grid-cols-[minmax(14rem,1fr)_12rem_11rem_11rem_auto]">
           <label className="relative block md:col-span-2 2xl:col-span-1">
             <span className="sr-only">Rechercher</span>
@@ -363,7 +363,7 @@ function CatalogMetric({
   tone?: 'default' | 'danger';
 }) {
   return (
-    <div className="surface-card min-h-24 p-4">
+    <div className="f78-metric surface-card min-h-24 p-4">
       <div className={tone === 'danger' ? 'text-red-700' : 'text-primary'}>{icon}</div>
       <div className="mt-3 text-2xl font-bold text-on-surface">{value}</div>
       <div className="mt-1 text-label-sm text-on-surface-variant">{label}</div>
@@ -397,7 +397,7 @@ function DocumentCard({
       : 'bg-emerald-100 text-emerald-800';
 
   return (
-    <article className="rounded-lg border border-outline-variant bg-surface-container-lowest p-4">
+    <article className="f78-document-card rounded-lg border border-outline-variant bg-surface-container-lowest p-4">
       <div className="flex items-start gap-4">
         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
           <FileText size={21} />

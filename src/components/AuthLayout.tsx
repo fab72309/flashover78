@@ -1,22 +1,21 @@
-import { Outlet } from 'react-router-dom';
-import { useTheme } from '../contexts/ThemeContext';
+import { Link, Outlet } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
+import { LOGO_PATHS } from '../utils/constants';
+import './AuthLayout.css';
 
-/**
- * Layout spécifique pour les pages d'authentification (login, inscription)
- * Sans sidebar ni navigation
- */
+/** Authentication flows retain their own forms and session handling. */
 export default function AuthLayout() {
-  const { isDarkMode } = useTheme();
-  
   return (
-    <div className={`min-h-screen flex ${isDarkMode ? 'bg-gray-900' : 'bg-gray-50'}`}>
-      <div className="flex-1 flex flex-col min-h-screen">
-        <main className="flex-1 flex items-center justify-center">
-          <Outlet />
-        </main>
-        <footer className="py-4 text-center text-gray-500 text-sm">
-          <p>© 2025 Flashover78. Tous droits réservés.</p>
-        </footer>
+    <div className="f78-auth">
+      <aside className="f78-auth-story">
+        <Link to="/" className="f78-auth-brand"><img src={LOGO_PATHS.default} alt="Écusson des formateurs incendie de structure" /><span>FLASHOVER<span>78</span><small>FORMATEURS INCENDIE DE STRUCTURE</small></span></Link>
+        <div><span className="f78-auth-kicker">[ 78 ] · L’ESPACE DES FORMATEURS</span><h1>Préparer.<br />Former.<br /><span>Partager<br />l’expérience.</span></h1><p>Vos sessions, vos documents et le suivi terrain.<br />Un espace commun pour votre équipe.</p></div>
+        <span className="f78-auth-caption">INCENDIE DE STRUCTURE · SDIS 78</span>
+      </aside>
+      <div className="f78-auth-panel">
+        <Link to="/" className="f78-auth-back"><ArrowLeft size={15} /> Retour à l’accueil</Link>
+        <main><Outlet /></main>
+        <footer>© {new Date().getFullYear()} Flashover78</footer>
       </div>
     </div>
   );

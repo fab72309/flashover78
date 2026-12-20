@@ -7,6 +7,8 @@
    ============================================ */
 
 :root {
+  color-scheme: light;
+  --on-primary: #ffffff;
   --primary: #ad2c00;
   --primary-light: #d34011;
   --primary-dark: #8a2300;
@@ -26,6 +28,8 @@
 }
 
 .dark {
+  color-scheme: dark;
+  --on-primary: #1a1c1d;
   --primary: #ff8a65;
   --primary-light: #ffab91;
   --primary-dark: #e85d35;
@@ -505,4 +509,38 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Shared dark-mode contrast for active application and authentication screens. */
+.dark .btn-primary-gradient {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.dark :where(.f78-app-layout, .f78-auth) :is(button, a, span).bg-primary {
+  color: var(--on-primary);
+}
+.dark :where(.f78-app-layout, .f78-auth) :is(.btn-primary-gradient, button.bg-primary, a.bg-primary) .text-white {
+  color: inherit;
+}
+.dark :where(.f78-app-layout, .f78-auth) :is(.bg-red-50, .bg-red-100, .bg-rose-100) { background-color: #3b1d26; }
+.dark :where(.f78-app-layout, .f78-auth) :is(.text-red-600, .text-red-700, .text-red-800, .text-rose-700) { color: #fca5a5; }
+.dark :where(.f78-app-layout, .f78-auth) :is(.bg-amber-50, .bg-amber-100) { background-color: #352b17; }
+.dark :where(.f78-app-layout, .f78-auth) :is(.text-amber-700, .text-amber-800, .text-amber-900) { color: #fcd34d; }
+.dark :where(.f78-app-layout, .f78-auth) :is(.bg-emerald-50, .bg-emerald-100) { background-color: #16352d; }
+.dark :where(.f78-app-layout, .f78-auth) :is(.text-emerald-600, .text-emerald-700, .text-emerald-800, .text-green-600) { color: #6ee7b7; }
+.dark :where(.f78-app-layout, .f78-auth) :is(.bg-sky-50, .bg-sky-100) { background-color: #142e40; }
+.dark :where(.f78-app-layout, .f78-auth) :is(.text-sky-700, .text-sky-950) { color: #7dd3fc; }
+.dark :where(.f78-app-layout, .f78-auth) .border-sky-100 { border-color: #28485d; }
+.dark :where(.f78-app-layout, .f78-auth) .bg-violet-100 { background-color: #2e2448; }
+.dark :where(.f78-app-layout, .f78-auth) .text-violet-700 { color: #c4b5fd; }
+.dark :where(.f78-app-layout, .f78-auth) .bg-slate-200 { background-color: var(--surface-container-high); }
+.dark :where(.f78-app-layout, .f78-auth) .text-slate-600 { color: var(--on-surface-variant); }
+/* Avoid white translucent surfaces in dark mode, including sheets and sidebars. */
+.dark :where(.f78-app-layout, .f78-auth) .border-red-300\/70 { border-color: color-mix(in srgb, #fca5a5 45%, transparent); }
+@media (max-width: 767px) {
+  :where(.f78-auth, .f78-app-layout) :is(input:not([type=checkbox]):not([type=radio]), select, textarea) { font-size: 16px; }
+}
+.dark .f78-app-layout [class~="bg-on-surface/40"],
+.dark .f78-app-layout[data-f78-module] [role=dialog][aria-modal=true].fixed.inset-0 {
+  background: rgba(0, 0, 0, .65);
 }

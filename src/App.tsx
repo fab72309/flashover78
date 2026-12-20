@@ -10,7 +10,7 @@ import { APP_ROUTES } from './utils/constants';
 import { isSupabaseConfigured } from './lib/supabase';
 import { isDevAuthBypassEnabled } from './utils/devAuth';
 
-const RootRedirect = lazy(() => import('./pages/RootRedirect'));
+const FlashoverLanding = lazy(() => import('./pages/FlashoverLanding'));
 const Layout = lazy(() => import('./components/Layout'));
 const AuthLayout = lazy(() => import('./components/AuthLayout'));
 const Home = lazy(() => import('./pages/Home'));
@@ -48,7 +48,7 @@ function RouteFallback() {
   );
 }
 
-function App() {
+function OperationalApp() {
   if (!isSupabaseConfigured && !isDevAuthBypassEnabled) {
     return (
       <ThemeProvider>
@@ -61,10 +61,8 @@ function App() {
     <ThemeProvider>
       <ToastProvider>
         <AuthProvider>
-          <Router>
             <Suspense fallback={<RouteFallback />}>
               <Routes>
-                <Route path="/" element={<RootRedirect />} />
                 <Route element={<AuthLayout />}>
                   <Route path={APP_ROUTES.LOGIN} element={<Login />} />
                   <Route path={APP_ROUTES.FORGOT_PASSWORD} element={<ForgotPassword />} />
@@ -148,11 +146,21 @@ function App() {
                 </Route>
               </Routes>
             </Suspense>
-          </Router>
         </AuthProvider>
       </ToastProvider>
     </ThemeProvider>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <Router>
+      <Suspense fallback={<RouteFallback />}>
+        <Routes>
+          <Route path="/" element={<FlashoverLanding />} />
+          <Route path="*" element={<OperationalApp />} />
+        </Routes>
+      </Suspense>
+    </Router>
+  );
+}

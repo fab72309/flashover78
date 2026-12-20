@@ -74,7 +74,7 @@ export default function AdminRegisteredAccounts() {
   };
 
   return (
-    <div className="space-y-6 fade-in">
+    <div className="f78-admin-page f78-admin-accounts space-y-6 fade-in">
       <AdminPageHeader
         title="Comptes enregistrés"
         subtitle="Consultez les comptes connus par Supabase Auth et supprimez un compte avec confirmation."
@@ -111,7 +111,7 @@ export default function AdminRegisteredAccounts() {
             <p className="text-body-md text-on-surface-variant">Aucun compte disponible.</p>
           ) : (
             users.map((managedUser) => (
-              <article key={managedUser.id} className="rounded-lg bg-surface-container-low p-4">
+              <article key={managedUser.id} className="f78-admin-record rounded-lg bg-surface-container-low p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h3 className="text-body-lg font-semibold text-on-surface">

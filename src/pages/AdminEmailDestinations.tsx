@@ -124,7 +124,7 @@ export default function AdminEmailDestinations() {
   };
 
   return (
-    <div className="space-y-6 fade-in">
+    <div className="f78-admin-page f78-admin-destinations space-y-6 fade-in">
       <AdminPageHeader
         title="Destinataires des formulaires"
         subtitle="Gérez les adresses utilisées par défaut pour les envois de la main courante, du suivi médical et des demandes de réparation."
