@@ -11,6 +11,7 @@ import {
   Settings,
   LogOut,
   LogIn,
+  GraduationCap,
   ChevronLeft,
   ChevronRight,
   GripVertical
@@ -30,7 +31,8 @@ interface SidebarProps {
 interface MenuItem {
   icon: ReactNode;
   label: string;
-  path: string;
+  path?: string;
+  externalUrl?: string;
 }
 
 const MIN_DESKTOP_WIDTH = 232;
@@ -85,6 +87,7 @@ export default function Sidebar({
     { icon: <Flame size={20} />, label: 'Brûlage', path: APP_ROUTES.BRULAGE },
     { icon: <Book size={20} />, label: 'Ressources', path: APP_ROUTES.RESOURCES },
     { icon: <LayoutDashboard size={20} />, label: 'Tableau de bord', path: APP_ROUTES.DASHBOARD },
+    { icon: <GraduationCap size={20} />, label: 'Auto-formation', externalUrl: 'https://formation.flashover78.com' },
   ];
   const isActive = (path: string) =>
     path === APP_ROUTES.HOME
@@ -217,22 +220,47 @@ export default function Sidebar({
 
           {/* Navigation */}
           <nav className="flex-1 overflow-y-auto py-4 mt-2">
-            {menuItems.map((item, index) => (
-              <Link
-                key={index}
-                to={item.path}
-                onClick={onClose}
-                title={isDesktopCollapsed ? item.label : undefined}
-                className={`flex items-center mx-3 px-4 py-3 rounded-squircle-sm transition-colors duration-200 ${collapsedCenterClass} ${
-                  isActive(item.path)
-                    ? 'bg-primary/10 text-primary font-semibold'
-                    : 'text-on-surface-variant hover:bg-surface-container'
-                }`}
-              >
-                {item.icon}
-                <span className={`ml-3 text-body-lg ${collapsedLabelClass}`}>{item.label}</span>
-              </Link>
-            ))}
+            {menuItems.map((item) => {
+              const className = `flex items-center mx-3 px-4 py-3 rounded-squircle-sm transition-colors duration-200 ${collapsedCenterClass} ${
+                item.path && isActive(item.path)
+                  ? 'bg-primary/10 text-primary font-semibold'
+                  : 'text-on-surface-variant hover:bg-surface-container'
+              }`;
+              const content = (
+                <>
+                  {item.icon}
+                  <span className={`ml-3 text-body-lg ${collapsedLabelClass}`}>{item.label}</span>
+                </>
+              );
+
+              if (item.externalUrl) {
+                return (
+                  <a
+                    key={item.label}
+                    href={item.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={onClose}
+                    title={isDesktopCollapsed ? item.label : undefined}
+                    className={className}
+                  >
+                    {content}
+                  </a>
+                );
+              }
+
+              return (
+                <Link
+                  key={item.label}
+                  to={item.path ?? APP_ROUTES.HOME}
+                  onClick={onClose}
+                  title={isDesktopCollapsed ? item.label : undefined}
+                  className={className}
+                >
+                  {content}
+                </Link>
+              );
+            })}
 
             <div className="mt-6 mx-5 pt-4" style={{ borderTop: '1px solid var(--outline-variant)' }}>
               <Link
