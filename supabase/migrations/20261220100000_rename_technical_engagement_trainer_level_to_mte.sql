@@ -11,8 +11,13 @@ alter table public.medical_follow_ups
 
 update public.profiles
 set trainer_levels = array(
-  select distinct case when level = 'FOR TECH ENG' then 'MTE' else level end
-  from unnest(trainer_levels) with ordinality as values(level, position)
+  select level
+  from (
+    select case when level = 'FOR TECH ENG' then 'MTE' else level end as level,
+      min(position) as position
+    from unnest(trainer_levels) with ordinality as values(level, position)
+    group by case when level = 'FOR TECH ENG' then 'MTE' else level end
+  ) as normalized
   order by position
 );
 
