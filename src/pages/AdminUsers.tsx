@@ -165,13 +165,13 @@ function TrainerLevelPicker({
   return (
     <fieldset className={compact ? 'mt-4' : 'md:col-span-2'} disabled={disabled}>
       <legend className="mb-2 block text-label-lg text-on-surface">Fonctions formateur</legend>
-      <div className="grid gap-2 sm:grid-cols-3">
+      <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {TRAINER_LEVELS.map((level) => {
           const checked = value.includes(level);
           return (
             <label
               key={level}
-              className="flex min-h-12 items-start gap-3 rounded-lg bg-surface-container p-3 text-left"
+              className="flex min-h-12 min-w-0 items-start gap-3 rounded-lg bg-surface-container p-3 text-left"
             >
               <input
                 type="checkbox"
@@ -184,7 +184,7 @@ function TrainerLevelPicker({
                 <span className="block text-label-lg font-semibold text-on-surface">
                   {TRAINER_LEVEL_LABELS[level]}
                 </span>
-                <span className="block text-label-sm text-on-surface-variant">
+                <span className="block break-words text-label-sm text-on-surface-variant">
                   {TRAINER_LEVEL_DESCRIPTIONS[level]}
                 </span>
               </span>
@@ -390,7 +390,6 @@ export default function AdminUsers() {
     <div className="f78-admin-page f78-admin-users space-y-6 fade-in">
       <AdminPageHeader
         title="Utilisateurs"
-        subtitle="Invitez des personnes et ajustez leurs rôles et fonctions formateur."
       />
 
       <section className="surface-card p-5 md:p-6">
@@ -483,7 +482,7 @@ export default function AdminUsers() {
             <select
               value={role}
               onChange={(event) => setRole(event.target.value as AppRole)}
-              className="w-full rounded-lg bg-surface-container-highest px-4 py-3 text-on-surface"
+              className="min-h-14 w-full rounded-lg bg-surface-container-highest px-5 py-4 text-body-lg text-on-surface"
             >
               {roleOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -521,15 +520,15 @@ export default function AdminUsers() {
             <Download size={17} aria-hidden="true" /> Modèle CSV
           </button>
         </div>
-        <div className="mt-5 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,240px)] md:items-end">
-          <label className="block">
+        <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_26rem] lg:items-end">
+          <label className="block min-w-0">
             <span className="mb-1.5 block text-label-lg text-on-surface">Fichier CSV</span>
-            <input type="file" accept=".csv,text/csv" onChange={(event) => void handleCsvFile(event)} className="block w-full rounded-lg bg-surface-container-highest px-4 py-3 text-on-surface file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-white" />
+            <input type="file" accept=".csv,text/csv" onChange={(event) => void handleCsvFile(event)} className="block min-h-14 w-full rounded-lg bg-surface-container-highest px-4 py-3 text-body-lg text-on-surface file:mr-3 file:rounded-md file:border-0 file:bg-primary file:px-3 file:py-2 file:text-white" />
             {csvFileName ? <span className="mt-1 block text-label-sm text-on-surface-variant">{csvFileName}</span> : null}
           </label>
-          <label className="block">
+          <label className="block min-w-0">
             <span className="mb-1.5 block text-label-lg text-on-surface">Fonction par défaut</span>
-            <select value={csvDefaultLevel} onChange={(event) => setCsvDefaultLevel(event.target.value as TrainerLevel)} className="w-full rounded-lg bg-surface-container-highest px-4 py-3 text-on-surface">
+            <select value={csvDefaultLevel} onChange={(event) => setCsvDefaultLevel(event.target.value as TrainerLevel)} className="min-h-14 w-full rounded-lg bg-surface-container-highest px-5 py-4 text-body-lg text-on-surface">
               {TRAINER_LEVELS.map((level) => <option key={level} value={level}>{TRAINER_LEVEL_LABELS[level]}</option>)}
             </select>
           </label>
@@ -568,7 +567,7 @@ export default function AdminUsers() {
             <p className="text-body-md text-on-surface-variant">Aucun utilisateur disponible.</p>
           ) : (
             users.map((managedUser) => (
-              <article key={managedUser.id} className="f78-admin-record rounded-lg bg-surface-container-low p-4">
+              <article key={managedUser.id} className="f78-admin-record rounded-lg bg-surface-container-low p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h3 className="text-body-lg font-semibold text-on-surface">
@@ -594,7 +593,7 @@ export default function AdminUsers() {
                   onChange={(nextValue) => void handleTrainerLevelsChange(managedUser, nextValue)}
                 />
 
-                <label className="mt-4 block max-w-md">
+                <label className="mt-4 block max-w-xl">
                   <span className="mb-1.5 block text-label-sm text-on-surface-variant">
                     Niveau d’accès
                   </span>
@@ -605,7 +604,7 @@ export default function AdminUsers() {
                       managedUser,
                       event.target.value as AppRole,
                     )}
-                    className="w-full rounded-lg bg-surface-container-highest px-3 py-2.5 text-on-surface disabled:opacity-60"
+                    className="min-h-14 w-full rounded-lg bg-surface-container-highest px-5 py-4 text-body-lg text-on-surface disabled:opacity-60"
                   >
                     {roleOptions.map((option) => (
                       <option key={option.value} value={option.value}>
