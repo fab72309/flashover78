@@ -28,7 +28,6 @@ function Brulage() {
       <div className="space-y-4 fade-in">
         <PageIntro
           title="Brûlage"
-          subtitle="Centralisez les formulaires, le suivi terrain et les documents utiles pour les séquences de brûlage."
         />
 
         <button
