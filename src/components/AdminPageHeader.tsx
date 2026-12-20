@@ -5,7 +5,7 @@ import { APP_ROUTES } from '../utils/constants';
 
 interface AdminPageHeaderProps {
   title: string;
-  subtitle: string;
+  subtitle?: string;
 }
 
 export default function AdminPageHeader({ title, subtitle }: AdminPageHeaderProps) {

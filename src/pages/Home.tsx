@@ -98,7 +98,7 @@ function Home() {
       <section className="f78-home-intro">
         <div className="f78-home-kicker"><span>[ 78 ]</span> ESPACE FORMATEUR</div>
         <div className="f78-home-title-row">
-          <div><h1>Votre espace formation<span>.</span></h1><p>Préparer les sessions. Retrouver l’essentiel. Assurer le suivi.</p></div>
+          <div><h1>Accueil<span>.</span></h1></div>
           <div className="f78-home-modes" role="group" aria-label="Mode d’affichage">
             <button type="button" onClick={() => setInterfaceMode('mobile')} aria-label="Afficher l’interface mobile" aria-pressed={interfaceMode === 'mobile'} title="Interface mobile"><Smartphone size={17} /></button>
             <button type="button" onClick={() => setInterfaceMode('desktop')} aria-label="Afficher l’interface PC" aria-pressed={interfaceMode === 'desktop'} title="Interface PC"><Monitor size={17} /></button>

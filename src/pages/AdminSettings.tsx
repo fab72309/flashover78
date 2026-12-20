@@ -20,7 +20,7 @@ const adminShortcuts = [
   {
     to: APP_ROUTES.ADMIN_USERS,
     title: 'Utilisateurs',
-    description: 'Invitez des personnes et ajustez leurs rôles et fonctions formateur.',
+    description: 'Gérez les comptes et leurs fonctions formateur.',
     action: 'Gérer les utilisateurs',
     icon: UsersRound,
   },
