@@ -79,7 +79,6 @@ function Dashboard() {
       <div className="flex items-start justify-between gap-3">
         <PageIntro
           title="Tableau de bord"
-          subtitle="Les prochaines échéances et actions utiles, regroupées au même endroit."
         />
         <button
           type="button"

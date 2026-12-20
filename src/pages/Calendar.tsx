@@ -183,9 +183,6 @@ function CalendarPage() {
                 Vue planning
               </div>
               <h1 className="text-display-sm text-on-surface mt-3">Calendrier des formations</h1>
-              <p className="text-body-lg text-on-surface-variant mt-2 max-w-2xl">
-                Une vue plus lisible des formations, avec accès direct au co-voiturage et aux créneaux du jour.
-              </p>
             </div>
 
             {!isMobile && (
