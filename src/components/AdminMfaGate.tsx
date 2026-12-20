@@ -7,7 +7,7 @@ import LoadingSpinner from './LoadingSpinner';
 type Factor = { id: string; friendly_name?: string; status: 'verified' | 'unverified' };
 type GateState = { token: string; status: 'allowed' | 'challenge' | 'error'; factors: Factor[] };
 
-/** UI convenience only: SQL and the admin API independently enforce TOTP. */
+/** UI convenience only: SQL and the APIs independently enforce TOTP. */
 export default function AdminMfaGate({ children }: { children: React.ReactNode }) {
   const { session, logout } = useAuth();
   const token = session?.access_token ?? '';
@@ -24,10 +24,11 @@ export default function AdminMfaGate({ children }: { children: React.ReactNode }
     setError('');
     const check = async () => {
       try {
+        if (!navigator.onLine) throw new Error('Réseau indisponible');
         if (!token) throw new Error('Session absente');
-        const { data: allowed, error: checkError } = await supabase.rpc('has_admin_mfa');
+        const { data: allowed, error: checkError } = await supabase.rpc('has_verified_totp');
         if (checkError) throw checkError;
-        if (allowed === true) {
+        if (allowed === true && navigator.onLine) {
           if (active) {
             setEnrollment(null);
             setCode('');
@@ -51,19 +52,30 @@ export default function AdminMfaGate({ children }: { children: React.ReactNode }
     return () => { active = false; };
   }, [token, retry]);
 
+  useEffect(() => {
+    const invalidate = () => { setState(null); setRetry((value) => value + 1); };
+    window.addEventListener('offline', invalidate);
+    window.addEventListener('online', invalidate);
+    return () => { window.removeEventListener('offline', invalidate); window.removeEventListener('online', invalidate); };
+  }, []);
+
+  useEffect(() => {
+    if (!session?.expires_at) return;
+    const delay = Math.max(0, session.expires_at * 1000 - Date.now());
+    const timer = window.setTimeout(() => {
+      setEnrollment(null);
+      setCode('');
+      setState({ token, status: 'error', factors: [] });
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [session?.expires_at, token]);
+
   const enroll = async () => {
     setBusy(true);
     setError('');
     try {
-      // Discard only incomplete setups; never remove a verified authenticator.
-      const { data: factors, error: listError } = await supabase.auth.mfa.listFactors();
-      if (listError) throw listError;
-      for (const factor of factors.all.filter((item) => item.factor_type === 'totp' && item.status === 'unverified')) {
-        const { error: removeError } = await supabase.auth.mfa.unenroll({ factorId: factor.id });
-        if (removeError) throw removeError;
-      }
       const { data, error: enrollError } = await supabase.auth.mfa.enroll({
-        factorType: 'totp', friendlyName: 'Flashover78', issuer: 'Flashover78',
+        factorType: 'totp', issuer: 'Flashover78',
       });
       if (enrollError) throw enrollError;
       setFactorId(data.id);
@@ -89,9 +101,13 @@ export default function AdminMfaGate({ children }: { children: React.ReactNode }
       // access here: the effect must validate the new session against SQL.
       setState(null);
       setRetry((value) => value + 1);
-    } catch {
+    } catch (failure) {
       setCode('');
-      setError('Code refusé ou expiré. Vérifiez l’heure de votre appareil et réessayez avec un nouveau code.');
+      const errorCode = typeof failure === 'object' && failure !== null && 'code' in failure ? String(failure.code) : '';
+      if (!navigator.onLine || failure instanceof TypeError) setError('Connexion réseau impossible. Vérifiez votre connexion et réessayez.');
+      else if (errorCode === 'mfa_challenge_expired') setError('La validation a expiré. Saisissez un nouveau code.');
+      else if (errorCode === 'session_not_found' || errorCode === 'session_expired' || errorCode === 'refresh_token_not_found') setError('Votre session a expiré. Déconnectez-vous puis reconnectez-vous.');
+      else setError('Code invalide ou expiré. Vérifiez l’heure de votre appareil et saisissez un nouveau code.');
     } finally {
       setBusy(false);
     }
@@ -106,12 +122,12 @@ export default function AdminMfaGate({ children }: { children: React.ReactNode }
     <main className="flex min-h-screen items-center justify-center bg-surface p-4">
       <section className="surface-card w-full max-w-lg space-y-5 p-6" aria-labelledby="mfa-title">
         <ShieldCheck size={32} className="text-primary" aria-hidden="true" />
-        <h1 id="mfa-title" className="text-headline-md">Sécuriser votre accès administrateur</h1>
-        <p>Un code de votre application d’authentification est obligatoire pour accéder à ce compte administrateur.</p>
+        <h1 id="mfa-title" className="text-headline-md">Sécuriser votre accès</h1>
+        <p>Un code de votre application d’authentification est obligatoire pour accéder à votre compte.</p>
         <p className="text-sm text-on-surface-variant">Les événements d’authentification et les adresses IP disponibles sont journalisés par le serveur.</p>
         {state.status === 'error' ? (
           <>
-            <p role="alert">Impossible de vérifier la sécurité de cette session. L’accès reste verrouillé.</p>
+            <p role="alert">Impossible de vérifier la sécurité de cette session. Vérifiez votre connexion : une validation en ligne est nécessaire pour accéder à l’application.</p>
             <button type="button" className="btn-primary-gradient min-h-11 rounded-xl px-4 py-3 disabled:opacity-50" onClick={() => { setState(null); setRetry((value) => value + 1); }}>Réessayer</button>
           </>
         ) : (
@@ -132,13 +148,13 @@ export default function AdminMfaGate({ children }: { children: React.ReactNode }
               <form onSubmit={verify} className="space-y-4">
                 {state.factors.length > 1 && (
                   <label className="block">Application d’authentification
-                    <select className="min-h-12 rounded-xl bg-surface-container-low px-4 py-3 text-on-surface outline-none ring-primary focus:ring-2 mt-1" value={factorId} onChange={(event) => setFactorId(event.target.value)}>
+                    <select className="min-h-12 rounded-xl bg-surface-container-low px-4 py-3 text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ring-primary focus:ring-2 mt-1" value={factorId} onChange={(event) => setFactorId(event.target.value)}>
                       {state.factors.map((factor, index) => <option key={factor.id} value={factor.id}>{factor.friendly_name || `Application ${index + 1}`}</option>)}
                     </select>
                   </label>
                 )}
                 <label className="block" htmlFor="totp-code">Code à 6 chiffres</label>
-                <input id="totp-code" className="min-h-12 rounded-xl bg-surface-container-low px-4 py-3 text-on-surface outline-none ring-primary focus:ring-2 w-full" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} />
+                <input id="totp-code" className="min-h-12 rounded-xl bg-surface-container-low px-4 py-3 text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ring-primary focus:ring-2 w-full" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required value={code} onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))} />
                 <button className="btn-primary-gradient min-h-11 rounded-xl px-4 py-3 disabled:opacity-50 w-full" disabled={busy || code.length !== 6}>{busy ? 'Vérification…' : 'Vérifier et continuer'}</button>
               </form>
             )}

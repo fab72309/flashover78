@@ -1,0 +1,47 @@
+[
+  {
+    "id": "how-does-search-work",
+    "q": "How does /search work?",
+    "a": "Send a query and Firecrawl returns relevant results from across the web, each with full-page markdown already included. It's one call to go from a question to usable content — no need to search and then scrape separately. Great for AI agents, RAG pipelines, and any workflow that starts with a question instead of a URL."
+  },
+  {
+    "id": "how-does-scrape-work",
+    "q": "How does /scrape work?",
+    "a": "Give Firecrawl a URL and it returns clean, structured content — markdown, HTML, screenshots, metadata, or extracted data via a schema. It handles JavaScript rendering, dynamic content, and complex page structures automatically. One call, one page, clean output."
+  },
+  {
+    "id": "how-does-interact-work",
+    "q": "How does /interact work?",
+    "a": "Interact lets AI systems operate web pages — clicking buttons, filling forms, navigating multi-step flows, and extracting data along the way. It's useful when the information you need is behind a login, pagination, or any sequence of actions that a simple scrape can't reach."
+  },
+  {
+    "id": "can-i-extract-structured-data-from-pages",
+    "q": "Can I extract structured data from pages?",
+    "a": "Yes. Pass a JSON schema to /scrape and Firecrawl returns structured data matching your exact shape — product listings, pricing tables, contact info, whatever you define. No parsing or post-processing needed."
+  },
+  {
+    "id": "what-formats-can-firecrawl-convert-web-data-into",
+    "q": "What formats can Firecrawl convert web data into?",
+    "a": "Firecrawl returns clean markdown by default, optimized for LLM context windows. You can also get raw HTML, screenshots, page metadata, and structured JSON via schemas — whatever format your application needs."
+  },
+  {
+    "id": "does-firecrawl-handle-javascript-rendered-pages",
+    "q": "Does Firecrawl handle JavaScript-rendered pages?",
+    "a": "Yes. Firecrawl renders JavaScript automatically, so you get the full page content even from SPAs and dynamically loaded sites. No extra configuration needed — just pass the URL."
+  },
+  {
+    "id": "is-firecrawl-suitable-for-large-scale-projects",
+    "q": "Is Firecrawl suitable for large-scale projects?",
+    "a": "Absolutely. Firecrawl offers various pricing plans, including a Scale plan that supports millions of pages. With features like batch scraping, crawling, and scheduled syncs, it's designed to handle large-scale data extraction efficiently, making it ideal for enterprises and large projects."
+  },
+  {
+    "id": "does-firecrawl-support-crawling",
+    "q": "Does Firecrawl support crawling entire sites?",
+    "a": "Yes. The /crawl endpoint follows links from a starting URL and scrapes pages across an entire site or section. You can control depth, page limits, and path filters. It also respects robots.txt rules set for the 'FirecrawlAgent' directive."
+  },
+  {
+    "id": "does-firecrawl-handle-complex-websites",
+    "q": "Does Firecrawl handle complex websites?",
+    "a": "Yes. Firecrawl uses optimized infrastructure including proxy management, smart request handling, and interact capabilities to reliably extract data from complex websites. You can also pass custom headers to the API for additional flexibility."
+  }
+]

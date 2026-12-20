@@ -193,7 +193,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setSession(signUpResult.session);
 
         if (signUpResult.user && signUpResult.session) {
-          setUser(await resolveAppUser(signUpResult.user));
+          try { setUser(await resolveAppUser(signUpResult.user)); }
+          catch { setUser(resolveOfflineAppUser(signUpResult.user)); }
         } else {
           setUser(null);
         }
@@ -210,7 +211,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
 
         const signedInUser = await signIn(email, password, rememberSession);
-        setUser(await resolveAppUser(signedInUser));
+        try { setUser(await resolveAppUser(signedInUser)); }
+        catch { setUser(resolveOfflineAppUser(signedInUser)); }
       },
       refreshUser,
       logout: async () => {

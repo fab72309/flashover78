@@ -1,16 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { APP_ROUTES } from '../utils/constants';
-import {
-  ArrowRight,
-  Book,
-  Calendar,
-  CarFront,
-  Flame,
-  LayoutDashboard,
-  Monitor,
-  Smartphone,
-} from 'lucide-react';
+import { ArrowRight, Calendar, CarFront, Monitor, Smartphone } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { FLASHOVER_MODULES } from '../content/flashover';
+import './Home.css';
 import { format } from 'date-fns';
 import { fr } from 'date-fns/locale';
 import LoadingSpinner from '../components/LoadingSpinner';
@@ -45,45 +39,6 @@ function Home() {
   const [pendingCarpoolRequests, setPendingCarpoolRequests] = useState(0);
   const [overviewLoading, setOverviewLoading] = useState(true);
   const [overviewError, setOverviewError] = useState(false);
-  const quickActions = [
-    {
-      title: 'Brulage',
-      subtitle: 'Documents et référentiels opérationnels',
-      icon: <Flame size={22} />,
-      tone: 'primary' as const,
-      route: APP_ROUTES.BRULAGE,
-    },
-    {
-      title: 'Calendrier',
-      subtitle: 'Sessions, rendez-vous et échéances',
-      icon: <Calendar size={22} />,
-      tone: 'surface' as const,
-      route: APP_ROUTES.CALENDAR,
-    },
-    {
-      title: 'Co-voiturage',
-      subtitle: 'Proposer ou rejoindre un trajet',
-      icon: <CarFront size={22} />,
-      tone: 'tonal' as const,
-      route: APP_ROUTES.CARPOOL,
-    },
-    {
-      title: 'Ressources',
-      subtitle: 'Supports, lectures et documents utiles',
-      icon: <Book size={22} />,
-      tone: 'tonal' as const,
-      route: APP_ROUTES.RESOURCES,
-    },
-    {
-      title: 'Tableau de bord',
-      subtitle: 'Statistiques et indicateurs de suivi',
-      icon: <LayoutDashboard size={22} />,
-      tone: 'tonal' as const,
-      route: APP_ROUTES.DASHBOARD,
-    },
-  ];
-  const secondaryActions = quickActions.slice(1);
-
   useEffect(() => {
     window.localStorage.setItem(INTERFACE_MODE_STORAGE_KEY, interfaceMode);
   }, [interfaceMode]);
@@ -139,152 +94,28 @@ function Home() {
   }, [user]);
 
   return (
-    <div className="space-y-5 fade-in lg:space-y-8">
-      <section className="relative overflow-hidden rounded-[1.75rem] bg-surface-container-lowest px-5 py-5 shadow-ambient-sm sm:px-6 lg:rounded-[2.25rem] lg:px-8 lg:py-7">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_12%_0%,rgba(173,44,0,0.16),transparent_30%),linear-gradient(135deg,rgba(255,255,255,0.92),rgba(238,238,240,0.72))]" />
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:gap-5">
-          <div className="max-w-3xl">
-            <h1 className="text-display-sm text-on-surface lg:text-display-md">
-              Accueil Flashover 78
-            </h1>
-          </div>
-          <button
-            type="button"
-            onClick={() => setInterfaceMode(interfaceMode === 'mobile' ? 'desktop' : 'mobile')}
-            className="inline-flex items-center gap-2 self-start rounded-full border border-outline-variant/70 bg-white/70 px-3 py-2 text-label-lg font-semibold text-on-surface-variant shadow-ambient-sm transition-colors hover:bg-white sm:self-auto lg:hidden"
-            aria-label={interfaceMode === 'mobile' ? 'Basculer vers l’interface PC' : 'Basculer vers l’interface mobile'}
-          >
-            {interfaceMode === 'mobile' ? <Monitor size={17} /> : <Smartphone size={17} />}
-            {interfaceMode === 'mobile' ? 'Interface PC' : 'Interface mobile'}
-          </button>
-          <div
-            className="hidden items-center gap-1 rounded-lg border border-outline-variant/70 bg-surface-container-lowest/80 p-1 shadow-ambient-sm lg:flex"
-            role="group"
-            aria-label="Mode d’affichage"
-          >
-            <button
-              type="button"
-              onClick={() => setInterfaceMode('mobile')}
-              className={`flex h-9 w-9 items-center justify-center rounded-md transition-colors ${
-                interfaceMode === 'mobile'
-                  ? 'bg-primary text-white'
-                  : 'text-on-surface-variant hover:bg-surface-container-high'
-              }`}
-              aria-label="Afficher l’interface mobile"
-              aria-pressed={interfaceMode === 'mobile'}
-              title="Interface mobile"
-            >
-              <Smartphone size={17} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setInterfaceMode('desktop')}
-              className={`flex h-9 w-9 items-center justify-center rounded-md transition-colors ${
-                interfaceMode === 'desktop'
-                  ? 'bg-primary text-white'
-                  : 'text-on-surface-variant hover:bg-surface-container-high'
-              }`}
-              aria-label="Afficher l’interface PC"
-              aria-pressed={interfaceMode === 'desktop'}
-              title="Interface PC"
-            >
-              <Monitor size={17} />
-            </button>
+    <div className={`f78-home f78-home-${interfaceMode}`}>
+      <section className="f78-home-intro">
+        <div className="f78-home-kicker"><span>[ 78 ]</span> ESPACE FORMATEUR</div>
+        <div className="f78-home-title-row">
+          <div><h1>Votre espace formation<span>.</span></h1><p>Préparer les sessions. Retrouver l’essentiel. Assurer le suivi.</p></div>
+          <div className="f78-home-modes" role="group" aria-label="Mode d’affichage">
+            <button type="button" onClick={() => setInterfaceMode('mobile')} aria-label="Afficher l’interface mobile" aria-pressed={interfaceMode === 'mobile'} title="Interface mobile"><Smartphone size={17} /></button>
+            <button type="button" onClick={() => setInterfaceMode('desktop')} aria-label="Afficher l’interface PC" aria-pressed={interfaceMode === 'desktop'} title="Interface PC"><Monitor size={17} /></button>
           </div>
         </div>
       </section>
-
-      <section className={interfaceMode === 'mobile' ? 'mx-auto w-full max-w-xl space-y-3' : 'hidden'}>
-        {quickActions.map((action) => (
-          <button
-            key={action.route}
-            onClick={() => navigate(action.route)}
-            className={[
-              'group flex w-full items-center gap-4 rounded-squircle border border-outline-variant/70 p-4 text-left shadow-ambient-sm transition-all duration-200',
-              'active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2',
-              action.tone === 'primary'
-                ? 'border-primary/20 btn-primary-gradient'
-                : action.tone === 'surface'
-                  ? 'bg-surface-container-lowest text-on-surface hover:-translate-y-0.5 hover:shadow-ambient'
-                  : 'bg-surface-container text-on-surface hover:-translate-y-0.5 hover:bg-surface-container-high hover:shadow-ambient',
-            ].join(' ')}
-          >
-            <span className={[
-              'flex h-12 w-12 shrink-0 items-center justify-center rounded-squircle-sm',
-              action.tone === 'primary' ? 'bg-white/15 text-white' : 'bg-primary/8 text-primary',
-            ].join(' ')}>
-              {action.icon}
-            </span>
-
-            <div className="min-w-0 flex-1">
-              <h2 className="text-[1rem] font-semibold leading-tight tracking-tight sm:text-[1.08rem]">
-                {action.title}
-              </h2>
-              <p className={[
-                'mt-1 text-[0.82rem] leading-snug sm:text-sm',
-                action.tone === 'primary' ? 'text-white/85' : 'text-on-surface-variant',
-              ].join(' ')}>
-                {action.subtitle}
-              </p>
-            </div>
-            <ArrowRight
-              size={18}
-              className={action.tone === 'primary' ? 'text-white/80' : 'text-on-surface-variant'}
-            />
-          </button>
-        ))}
-      </section>
-
-      <section className={interfaceMode === 'desktop' ? 'grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(22rem,0.85fr)]' : 'hidden'}>
-        <div className="space-y-5">
-          <button
-            onClick={() => navigate(APP_ROUTES.BRULAGE)}
-            className="group relative min-h-[18rem] w-full overflow-hidden rounded-[2rem] bg-[linear-gradient(135deg,#9f2600,#d33a0a)] p-7 text-left text-white shadow-ambient-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-ambient-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2"
-          >
-            <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl" />
-            <div className="relative flex h-full flex-col justify-between gap-10">
-              <div className="flex items-start justify-between gap-4">
-                <span className="flex h-14 w-14 items-center justify-center rounded-squircle bg-white/15">
-                  <Flame size={28} />
-                </span>
-              </div>
-              <div>
-                <p className="text-label-sm uppercase tracking-[0.18em] text-white/70">
-                  Module opérationnel
-                </p>
-                <h2 className="mt-2 text-display-md">Brulage</h2>
-                <p className="mt-3 max-w-xl text-body-lg text-white/82">
-                  Documents, référentiels et parcours liés aux caissons, MLB et MaF.
-                </p>
-              </div>
-            </div>
-          </button>
-
-          <div className="grid gap-4 xl:grid-cols-2">
-            {secondaryActions.map((action) => (
-              <button
-                key={action.route}
-                onClick={() => navigate(action.route)}
-                className={[
-                  'group flex min-h-[10rem] flex-col justify-between rounded-[1.6rem] border border-outline-variant/70 p-5 text-left shadow-ambient-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-ambient focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2',
-                  action.tone === 'surface'
-                    ? 'bg-surface-container-lowest text-on-surface'
-                    : 'bg-surface-container text-on-surface hover:bg-surface-container-high',
-                ].join(' ')}
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-squircle-sm bg-primary/8 text-primary">
-                  {action.icon}
-                </span>
-                <div>
-                  <h2 className="text-headline-md">{action.title}</h2>
-                  <p className="mt-2 text-body-md text-on-surface-variant">{action.subtitle}</p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <aside>
+      <div className="f78-home-columns">
+        <section className="f78-home-modules" aria-label="Espaces de travail">
+          {FLASHOVER_MODULES.map(({ title, shortDescription, description, icon: Icon, route }, index) => (
+            <Link key={route} to={route} className={`f78-home-module${index === 0 ? ' f78-home-featured' : ''}`}>
+              <div className="f78-home-module-top"><Icon size={24} strokeWidth={1.5} /><span>0{index + 1}</span></div>
+              <div className="f78-home-module-copy"><h2>{title}</h2><p>{interfaceMode === 'desktop' ? description : shortDescription}</p></div>
+              <span className="f78-home-module-link">Ouvrir l’espace <ArrowRight size={17} /></span>
+            </Link>
+          ))}
+        </section>
+        <aside className="f78-home-overview">
           <OperationalOverview
             sessions={upcomingSessions}
             pendingCarpoolRequests={pendingCarpoolRequests}
@@ -295,8 +126,7 @@ function Home() {
             onOpenSession={(sessionId) => navigate(`${APP_ROUTES.TRAINING_SESSION}/${sessionId}`)}
           />
         </aside>
-      </section>
-
+      </div>
     </div>
   );
 }

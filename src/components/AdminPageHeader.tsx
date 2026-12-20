@@ -17,7 +17,7 @@ export default function AdminPageHeader({ title, subtitle }: AdminPageHeaderProp
       <button
         type="button"
         onClick={() => navigate(APP_ROUTES.ADMIN_SETTINGS)}
-        className="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-primary transition hover:bg-surface-container"
+        className="f78-admin-back inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-primary transition hover:bg-surface-container"
       >
         <ArrowLeft size={18} aria-hidden="true" />
         Paramètres administrateurs

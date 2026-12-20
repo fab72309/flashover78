@@ -52,7 +52,7 @@ export default function MenuCard({
   return (
     <button
       onClick={onClick}
-      className={`relative flex w-full rounded-squircle transition-all duration-200 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-primary/30 focus:ring-offset-2 ${buttonLayoutClass} ${resolvedStyle} ${className}`}
+      className={`relative flex w-full rounded-squircle transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus:ring-2 focus:ring-primary/30 focus:ring-offset-2 ${buttonLayoutClass} ${resolvedStyle} ${className}`}
     >
       {icon && (
         <span className={iconClass}>{icon}</span>

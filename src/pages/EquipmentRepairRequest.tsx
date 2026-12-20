@@ -37,9 +37,9 @@ import {
 } from '../utils/emailDestinations';
 
 const inputClasses =
-  'w-full rounded-squircle-sm border border-outline-variant/70 bg-surface-container-lowest px-4 py-3 text-body-lg text-on-surface outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20';
+  'w-full rounded-squircle-sm border border-outline-variant/70 bg-surface-container-lowest px-4 py-3 text-body-lg text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition focus:border-primary focus:ring-2 focus:ring-primary/20';
 const readOnlyInputClasses =
-  'w-full rounded-squircle-sm border border-outline-variant/60 bg-surface-container px-4 py-3 text-body-lg text-on-surface-variant outline-none';
+  'w-full rounded-squircle-sm border border-outline-variant/60 bg-surface-container px-4 py-3 text-body-lg text-on-surface-variant focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 const sectionClasses = 'surface-card space-y-5 p-5 md:p-6';
 
 function SectionTitle({ number, title, description }: { number: string; title: string; description?: string }) {

@@ -42,10 +42,10 @@ const adminShortcuts = [
 
 export default function AdminSettings() {
   return (
-    <div className="space-y-6 fade-in">
+    <div className="f78-admin-home space-y-6 fade-in">
       <PageIntro
         eyebrow={(
-          <span className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1.5 text-label-sm font-semibold text-primary">
+          <span className="f78-admin-access inline-flex items-center gap-2 text-label-sm font-semibold text-primary">
             <ShieldCheck size={15} aria-hidden="true" />
             Accès administrateur
           </span>
@@ -54,12 +54,12 @@ export default function AdminSettings() {
         subtitle="Retrouvez chaque fonction de gestion dans une page dédiée, réservée aux administrateurs."
       />
 
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-label="Fonctions administrateur">
+      <section className="f78-admin-shortcuts grid gap-4 md:grid-cols-2 xl:grid-cols-3" aria-label="Fonctions administrateur">
         {adminShortcuts.map(({ to, title, description, action, icon: Icon }) => (
           <Link
             key={to}
             to={to}
-            className="group surface-card flex min-h-48 flex-col justify-between p-5 transition-all hover:-translate-y-0.5 hover:shadow-ambient-lg"
+            className="f78-admin-shortcut group surface-card flex min-h-48 flex-col justify-between p-5 transition-colors"
           >
             <div>
               <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary">

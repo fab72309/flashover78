@@ -286,13 +286,13 @@ describe('private offline document lifecycle', () => {
     return encryptOfflineResponse(new Response('confidential document'), key);
   }
 
-  it('restores a fresh encrypted document during a genuine network outage', async () => {
+  it('preserves but does not expose encrypted documents when offline', async () => {
     matchCache.mockResolvedValue(await prepareCachedResponse());
-    const blobUrl = await getCachedDocumentUrl(resource);
-    expect(blobUrl).toMatch(/^blob:/);
-    expect(await (await fetch(blobUrl!)).text()).toBe('confidential document');
-    URL.revokeObjectURL(blobUrl!);
-    expect(supabase.auth.getUser).not.toHaveBeenCalled();
+    deleteCache.mockClear();
+    expect(await getCachedDocumentUrl(resource)).toBeNull();
+    expect(matchCache).not.toHaveBeenCalled();
+    expect(deleteCache).not.toHaveBeenCalled();
+    expect(supabase.rpc).not.toHaveBeenCalled();
   });
 
   it('does not expose cached bytes with a missing deadline', async () => {
@@ -302,7 +302,14 @@ describe('private offline document lifecycle', () => {
     expect(matchCache).not.toHaveBeenCalled();
   });
 
+  function allowOnlineMfa() {
+    vi.stubGlobal('navigator', { onLine: true });
+    vi.mocked(supabase.rpc).mockResolvedValue({ data: true, error: null } as never);
+    vi.mocked(supabase.auth.getUser).mockResolvedValue({ data: { user: { id: 'user-a' } }, error: null } as never);
+  }
+
   it('refuses a document if the account changes during the asynchronous read', async () => {
+    allowOnlineMfa();
     const encrypted = await prepareCachedResponse();
     matchCache.mockImplementationOnce(async () => {
       vi.mocked(supabase.auth.getSession).mockResolvedValue({
@@ -314,6 +321,7 @@ describe('private offline document lifecycle', () => {
   });
 
   it('rechecks expiration after asynchronous decryption', async () => {
+    allowOnlineMfa();
     const encrypted = await prepareCachedResponse();
     matchCache.mockImplementationOnce(async () => {
       await markOfflineDocumentCached(resource.id, 'user-a', Date.now() - 24 * 60 * 60 * 1000);
@@ -329,7 +337,7 @@ describe('private offline document lifecycle', () => {
     expect(await getCachedDocumentUrl(resource)).toBeNull();
   });
 
-  it('loads catalogue and detail metadata offline without any RPC and excludes missing deadlines', async () => {
+  it('does not expose catalogue and detail metadata offline', async () => {
     await prepareCachedResponse();
     const key = await getOfflineDocumentEncryptionKey('user-a');
     const cachedMetadata = {
@@ -340,8 +348,8 @@ describe('private offline document lifecycle', () => {
     await writeEncryptedOfflineStore(OFFLINE_DOCUMENT_METADATA_STORE, 'user-a', [
       cachedMetadata, { ...cachedMetadata, id: 'without-deadline' },
     ], key);
-    expect((await getDocumentById(resource.id))?.id).toBe(resource.id);
-    expect((await searchDocuments()).map((item) => item.id)).toEqual([resource.id]);
+    expect(await getDocumentById(resource.id)).toBeNull();
+    expect(await searchDocuments()).toEqual([]);
     expect(await getDocumentById('without-deadline')).toBeNull();
     expect(supabase.rpc).not.toHaveBeenCalled();
   });

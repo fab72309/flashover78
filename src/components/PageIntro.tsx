@@ -9,7 +9,7 @@ interface PageIntroProps {
 
 export default function PageIntro({ title, subtitle, eyebrow, actions }: PageIntroProps) {
   return (
-    <section className="surface-card p-5 md:p-6">
+    <section className="f78-page-intro surface-card p-5 md:p-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="min-w-0">
           {eyebrow ? <div className="mb-3">{eyebrow}</div> : null}

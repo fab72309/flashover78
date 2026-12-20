@@ -27,18 +27,18 @@ export default function Account() {
   };
 
   return (
-    <div className="container mx-auto py-4 fade-in">
+    <div className="f78-account space-y-6 fade-in">
       <PageIntro
         title="Mon compte"
         subtitle="Retrouvez vos informations personnelles, vos paramètres de connexion et les actions de sécurité."
       />
 
-      <div className="surface-card p-5 mb-6 mt-6">
+      <div className="f78-account-profile surface-card p-5">
         <h2 className="text-headline-md text-on-surface mb-4">Informations personnelles</h2>
 
-        <div className="space-y-5">
+        <div className="f78-account-profile-body space-y-5">
           {/* Avatar section */}
-          <div className="flex items-center gap-4 p-4 bg-surface-container rounded-squircle">
+          <div className="f78-account-identity flex items-center gap-4 p-4 bg-surface-container rounded-squircle">
             <div className="flex-shrink-0">
               {user?.photoURL ? (
                 <img src={user.photoURL} alt="Photo de profil" className="w-16 h-16 rounded-full" />
@@ -55,7 +55,7 @@ export default function Account() {
           </div>
 
           {/* Info cards */}
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="f78-account-facts grid gap-3 md:grid-cols-2">
             <div className="p-4 bg-surface-container rounded-squircle-sm">
               <div className="flex items-center gap-2 mb-2">
                 <User size={18} className="text-primary" />
@@ -84,23 +84,23 @@ export default function Account() {
           </div>
 
           {/* Email form */}
-          <div className="mt-6 pt-5" style={{ borderTop: '1px solid var(--surface-container-high)' }}>
+          <div className="f78-account-security mt-6 pt-5" style={{ borderTop: '1px solid var(--surface-container-high)' }}>
             <h3 className="font-semibold text-on-surface mb-4">Modifier l'email</h3>
             <EmailUpdateForm />
           </div>
 
           {/* Password form */}
-          <div className="mt-6 pt-5" style={{ borderTop: '1px solid var(--surface-container-high)' }}>
+          <div className="f78-account-security mt-6 pt-5" style={{ borderTop: '1px solid var(--surface-container-high)' }}>
             <h3 className="font-semibold text-on-surface mb-4">Modifier le mot de passe</h3>
             <PasswordUpdateForm />
           </div>
 
           {/* Logout */}
-          <div className="pt-5 mt-5" style={{ borderTop: '1px solid var(--surface-container-high)' }}>
+          <div className="f78-account-actions pt-5 mt-5" style={{ borderTop: '1px solid var(--surface-container-high)' }}>
             <h3 className="font-semibold text-on-surface mb-4">Actions du compte</h3>
             <button
               onClick={handleLogout}
-              className="flex items-center gap-2 px-6 py-3 bg-red-500 text-white rounded-squircle-sm hover:bg-red-600 transition-colors"
+              className="flex items-center gap-2 px-6 py-3 bg-red-600 text-white rounded-squircle-sm hover:bg-red-700 transition-colors"
             >
               <LogOut size={18} />
               <span>Se déconnecter</span>

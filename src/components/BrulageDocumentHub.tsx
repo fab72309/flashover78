@@ -80,7 +80,7 @@ export default function BrulageDocumentHub({
 
   return (
     <div className="space-y-5 fade-in">
-      <header className="space-y-4">
+      <header className="f78-document-hub-heading space-y-4">
         <button
           type="button"
           onClick={() => navigate(APP_ROUTES.BRULAGE)}
@@ -227,7 +227,7 @@ function DocumentSection({
   const Icon = SECTION_ICONS[section.id];
 
   return (
-    <section className="overflow-hidden rounded-squircle bg-surface-container-lowest shadow-ambient-sm">
+    <section className="f78-document-section overflow-hidden rounded-squircle bg-surface-container-lowest shadow-ambient-sm">
       <button
         type="button"
         onClick={() => setIsOpen((current) => !current)}

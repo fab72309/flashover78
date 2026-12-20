@@ -48,7 +48,7 @@ afterEach(async () => {
   container.remove();
 });
 
-describe('admin TOTP gate', () => {
+describe('TOTP gate', () => {
   it('requires a challenge without mounting privileged content', async () => {
     await render();
     expect(container.textContent).toContain('Code à 6 chiffres');
@@ -58,7 +58,7 @@ describe('admin TOTP gate', () => {
   it('fails closed if the server check is unavailable', async () => {
     mocks.rpc.mockResolvedValue({ data: null, error: new Error('offline') });
     await render();
-    expect(container.textContent).toContain('L’accès reste verrouillé');
+    expect(container.textContent).toContain('validation en ligne');
     expect(container.textContent).not.toContain('SECRET ADMIN');
   });
   it('unlocks only on a positive server check', async () => {
@@ -75,7 +75,7 @@ describe('admin TOTP gate', () => {
     await render();
     expect(container.textContent).not.toContain('SECRET ADMIN');
   });
-  it('enrolls explicitly and removes only incomplete factors', async () => {
+  it('enrolls explicitly without removing existing factors', async () => {
     const pending = { ...verified, id: 'pending', status: 'unverified' };
     mocks.listFactors.mockResolvedValue({ data: { totp: [], all: [pending, verified] }, error: null });
     mocks.unenroll.mockResolvedValue({ error: null });
@@ -83,7 +83,7 @@ describe('admin TOTP gate', () => {
     await render();
     expect(mocks.enroll).not.toHaveBeenCalled();
     await click('Configurer');
-    expect(mocks.unenroll).toHaveBeenCalledExactlyOnceWith({ factorId: 'pending' });
+    expect(mocks.unenroll).not.toHaveBeenCalled();
     expect(container.querySelector('img')?.getAttribute('src')).toBe('data:image/svg+xml,test');
     expect(container.textContent).not.toContain('SECRET ADMIN');
   });
@@ -100,7 +100,7 @@ describe('admin TOTP gate', () => {
     await render();
     await submitCode('123456');
     expect(mocks.challengeAndVerify).toHaveBeenCalledWith({ factorId: 'verified', code: '123456' });
-    expect(container.textContent).toContain('Code refusé');
+    expect(container.textContent).toContain('Code invalide');
     expect(container.textContent).not.toContain('SECRET ADMIN');
   });
   it('does not trust verification alone without subsequent database approval', async () => {

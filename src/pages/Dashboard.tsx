@@ -75,8 +75,8 @@ function Dashboard() {
   ).values());
 
   return (
-    <div className="space-y-5 fade-in">
-      <div className="flex items-start justify-between gap-3">
+    <div className="f78-dashboard space-y-5 fade-in">
+      <div className="f78-dashboard-heading flex items-start justify-between gap-3">
         <PageIntro
           title="Tableau de bord"
         />
@@ -104,7 +104,7 @@ function Dashboard() {
         </section>
       ) : (
         <>
-          <section className="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicateurs">
+          <section className="f78-metrics grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="Indicateurs">
             <Metric
               icon={<CalendarDays size={20} />}
               label="Sessions à venir"
@@ -119,7 +119,7 @@ function Dashboard() {
             <Metric icon={<BookOpen size={20} />} label="Ressources indexées" value={data.resources.length} />
           </section>
 
-          <div className="grid gap-5 xl:grid-cols-2">
+          <div className="f78-dashboard-columns grid gap-5 xl:grid-cols-2">
             <section className="space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <div>
@@ -231,7 +231,7 @@ function Dashboard() {
 
 function Metric({ icon, label, value }: { icon: React.ReactNode; label: string; value: number }) {
   return (
-    <div className="surface-card min-h-28 p-4">
+    <div className="f78-metric surface-card min-h-28 p-4">
       <div className="flex items-center justify-between gap-3">
         <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
           {icon}

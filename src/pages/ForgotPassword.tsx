@@ -78,7 +78,7 @@ export default function ForgotPassword() {
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   autoComplete="email"
-                  className="w-full rounded-squircle-sm bg-surface-container-highest py-3 pl-10 pr-3 text-body-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full rounded-squircle-sm bg-surface-container-highest py-3 pl-10 pr-3 text-body-lg text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus:ring-2 focus:ring-primary/30"
                   required
                 />
                 <Mail

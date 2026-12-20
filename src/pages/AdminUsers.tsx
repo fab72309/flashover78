@@ -230,7 +230,7 @@ export default function AdminUsers() {
   };
 
   return (
-    <div className="space-y-6 fade-in">
+    <div className="f78-admin-page f78-admin-users space-y-6 fade-in">
       <AdminPageHeader
         title="Utilisateurs"
         subtitle="Invitez des personnes et ajustez leurs rôles et fonctions formateur."
@@ -378,7 +378,7 @@ export default function AdminUsers() {
             <p className="text-body-md text-on-surface-variant">Aucun utilisateur disponible.</p>
           ) : (
             users.map((managedUser) => (
-              <article key={managedUser.id} className="rounded-lg bg-surface-container-low p-4">
+              <article key={managedUser.id} className="f78-admin-record rounded-lg bg-surface-container-low p-4">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <h3 className="text-body-lg font-semibold text-on-surface">

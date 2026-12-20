@@ -70,7 +70,7 @@ export default function AuthForm() {
     }
   };
 
-  const inputClasses = "w-full pl-10 pr-3 py-3 bg-surface-container-highest rounded-squircle-sm text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/30 focus:outline-none transition-all";
+  const inputClasses = "w-full pl-10 pr-3 py-3 bg-surface-container-highest rounded-squircle-sm text-body-lg text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors";
 
   return (
     <div className="w-full max-w-md mx-auto surface-card p-8">

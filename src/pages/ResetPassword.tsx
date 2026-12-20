@@ -204,7 +204,7 @@ export default function ResetPassword() {
                   autoComplete="new-password"
                   minLength={PASSWORD_MIN_LENGTH}
                   maxLength={PASSWORD_MAX_LENGTH}
-                  className="w-full rounded-squircle-sm bg-surface-container-highest py-3 pl-10 pr-3 text-body-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full rounded-squircle-sm bg-surface-container-highest py-3 pl-10 pr-3 text-body-lg text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus:ring-2 focus:ring-primary/30"
                   required
                 />
                 <Lock
@@ -227,7 +227,7 @@ export default function ResetPassword() {
                   autoComplete="new-password"
                   minLength={PASSWORD_MIN_LENGTH}
                   maxLength={PASSWORD_MAX_LENGTH}
-                  className="w-full rounded-squircle-sm bg-surface-container-highest py-3 pl-10 pr-3 text-body-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30"
+                  className="w-full rounded-squircle-sm bg-surface-container-highest py-3 pl-10 pr-3 text-body-lg text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary focus:ring-2 focus:ring-primary/30"
                   required
                 />
                 <Lock
